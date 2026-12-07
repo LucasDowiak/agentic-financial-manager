@@ -1,0 +1,111 @@
+# Financial Manager — Data Architecture
+
+Status: Phase 3 conceptual baseline, 2026-12-04. Companion to REQUIREMENTS.md and GOALS_AND_CAPABILITIES.md. Initial means the first release of the relevant module, not necessarily release 1. Future items are not MVP obligations. Preferred technologies and proposed implementation details remain subject to Phase 5 and Codex technical planning.
+
+## 1. Acquisition
+
+- Hybrid external financial services and locally managed datasets; standardized multi-provider adapters, with no obligation to subscribe to multiple providers initially.
+- Retain historical data locally where licensed; support offline research on locally retained datasets. Provider-managed data may require connectivity.
+- Select providers per dataset; record provenance, retrieval times, capabilities, authentication requirements, quotas and licensing. Preserve internally generated research when switching providers, subject to contractual rights.
+- Initial target: 20 years of daily historical US equity and ETF data where available, daily and on-demand updates; $50–100 monthly incremental operating budget. No intraday streaming.
+
+## 2. Security universe
+
+| Area | Initial | Future |
+|---|---|---|
+| Indices | S&P 500, Russell 1000, Russell 2000, Russell 3000 | S&P MidCap 400, S&P SmallCap 600, Nasdaq-100, Dow Jones Industrial Average, sector indices |
+| Universe operations | Static and dynamic point-in-time universes, unions, intersections, exclusions, manual watchlists, independent ETF universes | Portfolio-based, rule-based and fundamental-based universes |
+| Security lifecycle | Historical membership, delisted histories, persistent identifiers, historical ticker mappings, IPO/listing dates, dividends, splits, mergers and acquisitions | Trading suspension records |
+
+Dynamic point-in-time membership is the default for index-based historical research. Coverage is conditional on provider quality and cost; never silently substitute current constituents. Separate research universes, benchmarks and holdings; deduplicate overlapping indices. Preserve terminal outcomes for delisted securities where supported and disclose gaps or survivorship limitations. Proposed fallback: shorten the supported historical interval rather than claim biased data are point-in-time complete.
+
+## 3. Logical model and schemas
+
+Layered model: raw source data (where licensed), normalized canonical financial data, derived analytical datasets. These are logical boundaries, not necessarily distinct databases.
+
+Initial entities: securities, effective-dated identifiers, exchanges, trading calendars, daily market observations, corporate actions, indices, index membership intervals, benchmark observations, research universe definitions, providers, ingestion records, features and their configuration metadata. Portfolio account, transaction, position and tax-lot entities arrive with their relevant modules; fundamentals and macroeconomic observations are future.
+
+Initial requirements: canonical internal schemas, persistent internal security IDs, historical provider ID mappings, exchange/calendar entities, explicit currency and units, schema validation, effective-dated security/index relationships, information availability and ingestion timestamps, revision timestamps where available, record-level provenance, standardized canonical datasets, separate derived datasets and indicator configuration metadata. Comprehensive bitemporal modeling, full revision history and automated schema evolution are future.
+
+Price support: unadjusted OHLCV, split-adjusted OHLCV, dividend-adjusted prices, explicit corporate actions, historical adjustment factors and benchmark total-return series. Availability is conditional on provider capabilities. Persist a reduced sufficient canonical dataset rather than every price representation. Prefer raw OHLCV plus necessary actions/factors where feasible; final base series depends on provider. Derive alternate representations when reliably reconstructible, otherwise identify unsupported representations. Document adjustment methods, avoid double-counting corporate actions, and account for information availability at evaluation time. Cache selectively.
+
+Proposed conventions: exchange-local trading session dates, UTC timestamps, explicit missingness, observation keys including security/provider/session and applicable version, membership validity intervals; physical schema and keys remain for Stage 2.
+
+## 4. Storage architecture
+
+Hybrid analytical and transactional storage. Preferred initial candidates: DuckDB for analytical queries, Parquet for columnar datasets, SQLite for transactional state. Final selection requires compatibility and workload benchmarks. Physical partitioning deferred until storage engine selection.
+
+| Area | Initial | Future |
+|---|---|---|
+| Storage | Local analytical and transactional storage, columnar financial storage, standardized SQL interface, Python access | Cloud object storage, managed remote databases |
+| Optimization | Reduced canonical datasets, on-demand price representations, selective caching, invalidation/refresh, compression, configurable partitioning | Automated storage optimization, storage tiering |
+| Access | Bulk historical retrieval, date/security queries, batch writes, portfolio transactional integrity, concurrent reads, controlled concurrent writes, portable exports | Automatic local-to-cloud synchronization |
+
+Proposed boundaries: analytical observations and materialized features in Parquet/DuckDB; application metadata, job state, experiment registry, and portfolio accounting in SQLite. Use a controlled writer/publication interface and consistent read views; cross-store publication, atomicity and crash recovery must be designed explicitly, because SQLite transactions do not cover Parquet writes. Avoid duplicated authoritative datasets; benchmark partitioning and concurrency before committing.
+
+## 5. Ingestion
+
+Standardized framework with configurable validation/acceptance and incremental updates plus configurable historical refresh.
+
+| Area | Initial | Future / excluded |
+|---|---|---|
+| Mechanisms | Common adapters, APIs, bulk files, manual imports, provider-managed access | Webhooks future; real-time streaming excluded |
+| Modes | Full historical backfills, daily increments, gap recovery, targeted security/date ranges, historical refresh and corrections | Automatic provider failover future |
+| Extraction and persistence | Rate-limit management, pagination/batching, configurable concurrency, temporary raw staging, batch canonical writes, idempotent upserts, controlled commits, persistent checkpoints | — |
+| Tracking/recovery | Persistent job metadata, dataset/security coverage, partial success, quarantine, transient retries, correction-driven cache invalidation, affected experiment flags | Automated reruns of affected backtests future |
+
+Logical flow: adapter → extraction → staging → normalization → validation → controlled publication → checkpoint/coverage update → downstream invalidation and refresh. Maintain job IDs, provider/dataset, requested and received coverage, timestamps, counts, status, error details and checkpoint. Checkpoints must reflect committed data. Preserve previously validated data on failures; block workflows that require invalid/inadequate inputs. Never silently overwrite completed experiments after source corrections. Exact refresh windows, provider limits and commit mechanism are unresolved.
+
+## 6. Transformations and feature engineering
+
+Hybrid SQL and Python execution; hybrid Python/configuration feature definitions; lightweight feature registry with selective cache; dependency-aware incremental computation with full recomputation fallback. R is an initial supported supplemental statistical research language, not a required core production runtime.
+
+| Area | Initial | Future |
+|---|---|---|
+| Financial transformations | Adjusted prices, simple/log returns, cumulative/annualized returns, benchmark-relative returns, calendar alignment, point-in-time joins, resampling/aggregation | Multi-currency transformations |
+| Features | Trend, momentum, volatility, volume, rolling statistics, cross-sectional rankings, lagged/windowed features, benchmark-relative features, custom features | Fundamental, macroeconomic and ML-derived features |
+| Management | Standard transformation interface, configuration parameters, registry, implementation versions, dependencies, incremental computation, shared intermediates, selective caching, automatic invalidation | Dedicated feature store, distributed computation |
+| Research datasets | Strategy-specific construction, point-in-time availability, historical universe filtering, warm-up, missing-value policies, leakage prevention, training-only normalization, configurable feature selection | Automated feature discovery and selection/optimization |
+
+Feature metadata includes inputs, parameters, implementation version, price basis, warm-up, output schema, availability and cache policy. Cache identities include relevant input fingerprints and universe. Invalidate affected dependencies following corrections; recompute full suffix or dataset where incremental updates are unsafe. Enforce historical availability and execution timing, including cross-sectional eligibility and training-only fitting. Maintain a single authoritative production implementation per calculation unless justified.
+
+Python/R interoperability: shared portable Parquet datasets and controlled DuckDB access; proposed standalone R scripts and VS Code research workflows. Record research environment versions; exchange predictions/results through portable schemas. Direct language bindings and R production services are optional future capabilities. Libraries and runtime compatibility remain for Phase 5.
+
+## 7. Quality and validation
+
+Critical / Warning / Informational severity; preserve missing values and attempt recovery; flag anomalies without automatic modification. Numerical acceptance thresholds deferred until provider evaluation; basic validation is initial.
+
+| Area | Initial | Future |
+|---|---|---|
+| Foundational | Schema/types, required fields, duplicates, financial constraints, OHLC relationships, security IDs, referential integrity, trading calendars, point-in-time temporal validation, corporate action consistency | — |
+| Completeness/statistical quality | Dataset/security completeness, historical gaps, freshness, configurable anomaly detection, rolling outliers, stale/unchanged prices | ML anomaly detection, continuous automated cross-provider reconciliation |
+| Acceptance/remediation | Configurable severity, dataset-specific acceptance, quarantine, automatic gap recovery, manual resolution, explicit missing values, strategy-specific requirements, correction audit records | Automatic statistical imputation, automated anomaly correction |
+| Monitoring/testing | Quality dashboard, security-level reports, historical issues, validation summaries, reference datasets, ingestion-time checks, manual cross-provider comparisons | Comprehensive automated integrity tests, notifications, provider scorecards |
+
+Critical violations reject/quarantine affected records and block dependent workflows as appropriate; warnings preserve observations and apply acceptance policy; informational records do not block. Measure expected observations relative to listing lifecycle and exchange calendar; distinguish missing, not applicable and unavailable. Do not infer that outliers are errors or silently forward-fill execution prices. Cross-provider comparisons must align adjustment methodology and session conventions. Numerical thresholds, exact rules and algorithms require representative provider data.
+
+## 8. Lifecycle, retention and portability
+
+Retain all acquired canonical history where licensed; 20 years is an acquisition target, not a rolling deletion limit. Indefinite irreplaceable financial record retention. Metadata-based reproducibility plus selective snapshots where licensed. Explicit authorization for protected data deletion; automatic cleanup for reconstructible/temporary data. Specific retention periods deferred.
+
+| Area | Initial | Future |
+|---|---|---|
+| Retention | Dataset-specific policies, long-term canonical retention, indefinite irreplaceable records, configurable raw retention/cache expiry/log retention, temporary cleanup, protected deletion authorization | Automated archival storage, automatic tiering |
+| Reproducibility | Persistent configurations and summary results, configurable detailed backtest retention, source IDs/fingerprints, strategy/transformation versions, software environment metadata, selective snapshots | Comprehensive dataset versioning, automated experiment archival |
+| Portability | Parquet/CSV exports, JSON metadata, YAML configs, Excel-compatible reporting, Python/R interoperability, database backup/restore, provider-independent schemas | Comprehensive migration archives, automated cloud synchronization |
+| Governance | Dataset-level licensing metadata, provider retention/export restrictions, termination policies, provenance, manual compliance review | Automated licensing enforcement and retention compliance auditing |
+
+Proposed lifecycle classes: authoritative canonical data; irreplaceable user records; research artifacts; reconstructible analytical caches; temporary operations data. Protect active jobs and protected experiment snapshots from cleanup. Maintain daily local backups of irreplaceable data and test restoration per Phase 2. Licensing restrictions apply to raw data, canonical observations, derived data, snapshots, exports and backups; evaluate rights before acquisition and termination. Mandatory contractual deletion obligations must be handled through an established reviewed policy. Fingerprints detect changed inputs but do not recreate old datasets; exact reproducibility requires retained inputs and compatible software environments.
+
+## 9. Open decisions and handoff
+
+| Decision | Resolution |
+|---|---|
+| Data vendors, actual point-in-time coverage, licensing and pricing | Phase 5 |
+| Canonical price basis and reconstruction capabilities | Provider evaluation |
+| Python/R libraries, hardware compatibility and database benchmarks | Phase 5 / Stage 2 |
+| Physical schemas, partitioning, concurrency and cross-store publication/recovery | Stage 2 |
+| Quality thresholds and historical refresh intervals | Provider evaluation / Stage 2 |
+| Retention periods, archival and backup implementation | Provider/storage evaluation / Stage 2 |
+
+No vendor, paid subscription, hardware purchase, or physical database design is approved by this specification. Proposed implementation details are distinguished from selected requirements above. Security, detailed testing and agent authorization will be addressed in subsequent phases.
