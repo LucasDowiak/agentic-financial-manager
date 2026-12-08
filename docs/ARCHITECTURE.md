@@ -1,0 +1,220 @@
+# Financial Manager — Application and Agent Architecture
+
+Status: Phase 4 conceptual baseline, 2026-12-08. All eight questionnaires completed. Initial core, initial agent and initial execution refer to first release of the corresponding module, not first platform release. Future is subsequent enhancement; excluded is out of scope. Grouped requirement IDs below are proposed traceability identifiers, not separately approved implementation requirements. Diagrams and physical implementation examples are conceptual. Read with GOALS_AND_CAPABILITIES.md, REQUIREMENTS.md and DATA_ARCHITECTURE.md.
+
+## 1. Application architecture
+Approved: modular monolith; layered explicit financial domain boundaries; single codebase, multiple local execution processes; agent-independent core with future agent integration.
+
+| ID | Initial core | Future |
+|---|---|---|
+| ARCH-001 | Modular financial domain packages, explicit responsibilities/interfaces, layered architecture, shared application service layer | Independently deployable microservices, plugin extensions |
+| ARCH-002 | Provider-independent integrations and storage-independent data access | HTTP internal interfaces, external APIs |
+| ARCH-003 | Central configuration; shared financial calculations, security universe, trading calendar, experiment registry, computational job management, reporting/export, centralized audit, governance and observability | |
+| ARCH-004 | Single local codebase, separate background workers, independent scheduler/UI processes, configurable worker pool, headless execution | Remote workers, independently scalable services, distributed execution |
+| ARCH-005 | Programmatic Python interfaces, language-independent research exchange, consistent UI service interfaces, LLM-independent deterministic services | Agent access, dynamic plugin discovery, independent service extraction |
+
+Proposed logical domain inventory: financial data, quant research and experiment management (high priority); portfolio accounting, portfolio analytics, risk analytics (medium); screening and investment tax (low); market intelligence, scenarios, portfolio optimization, trade execution and agent (future). Shared services need not be separate servers. Physical packages and IPC deferred.
+
+```mermaid
+flowchart TD
+  UI[CLI / dashboard / Python API] --> S[Application services]
+  W[Scheduler and workers] --> S
+  A[Future agent] --> G[Controlled tool gateway]
+  G --> S
+  S --> D[Financial domain modules]
+  D --> R[Data access and integration adapters]
+  R --> P[Analytical and transactional storage]
+  X[Configuration / audit / governance / observability] --- S
+```
+
+## 2. Deterministic financial services
+Approved: shared calculation library with domain-specific services; deterministic authority, advisory LLM; lightweight command-query separation; versioned reusable strategies.
+
+| ID | Initial core | Future |
+|---|---|---|
+| FIN-001 | Shared calculation library, domain business logic, LLM-independent computation, standardized conventions, explicit assumptions, reusable numerical/statistical algorithms, configurable random seeds, implementation versioning | |
+| FIN-002 | Typed Python interfaces, structured input validation/output schemas, standardized errors, calculation provenance, unit/integration tests, composable services | HTTP service interfaces, external financial APIs |
+| FIN-003 | Read-only query vs command separation, controlled mutations, transactional portfolio accounting, idempotency where applicable, rule validation, authoritative-change audit, transaction reconciliation | Comprehensive event sourcing, formal CQRS |
+| FIN-004 | Versioned strategy definitions, Python/config logic, reusable signals, configurable entry/exit/sizing, strategy risk parameters, shared backtesting/screening logic, adherence monitoring, configuration validation, strategy version/execution provenance | Shared live execution logic, agent-generated strategies, autonomous discovery |
+| FIN-005 | Python analytical services, independent R research, language-independent I/O, algorithm/model metadata, reproducible experiments, shared metric definitions, configurable methodology | Direct production R model invocation, automated cross-language validation |
+
+Define financial conventions (price basis, corporate actions, annualization, cash flows, costs, tax lots) explicitly. Stochastic numerical algorithms are permitted with seed/environment metadata; not unconstrained LLM calculation. Basic financial correctness and reference tests initial; comprehensive numerical precision standards and cross-engine testing future. No backtest engine selected. R is supplemental research, not required production runtime.
+
+```mermaid
+flowchart LR
+  A[UI / scheduler / agent] --> Q[Queries]
+  A --> C[Commands]
+  Q --> D[Domain services]
+  C --> V[Validate and authorize]
+  V --> D
+  D --> M[Shared calculation library]
+  D --> P[Controlled persistence and audit]
+```
+
+## 3. Agent architecture and reasoning
+Approved: hybrid workflow-driven and bounded planning; one logical agent with future multi-agent extensibility; provider-independent LLM interface with one primary model initially; hosted initially, local/hybrid future; task-dependent simplest sufficient execution pattern.
+
+| ID | Initial agent | Future | Excluded |
+|---|---|---|---|
+| AGT-001 | Intent interpretation, task classification/routing, direct tool invocation, RAG, predefined workflows, multi-step decomposition, dynamic research plans, bounded iterative reasoning/tools, adaptive revision, intermediate evaluation, independent result verification | Open-ended autonomous research, autonomous strategy discovery, multi-agent deliberation | Self-modification of governing instructions |
+| AGT-002 | Provider-independent interface, configurable primary provider/model, structured output validation, standardized model errors, capability registry, model/config version metadata, token/usage tracking | Multiple active providers, automatic model routing/failover, local open-weight inference, financial fine-tuning | |
+| AGT-003 | Configurable iteration, tool call, token, monetary, duration and computational job limits; explicit termination, repeated failure/loop detection, cancellation/interruption, persistent task state, escalation on limits | Automatic budget adjustment | |
+| AGT-004 | Claims grounded in evidence; distinguish facts/calculations/interpretations; structured research outputs, source references/provenance, assumptions/limitations, statistical uncertainty, data quality awareness, validation of generated claims, conflict identification, intermediate findings | Automated independent agent critique, calibrated agent confidence | |
+| AGT-005 | Versioned instructions, configurable behavior/methodology/output preferences, user-defined objectives, approved strategy access, instructions separate from permissions, persistent action audits, user-controlled config changes | Agent configuration change proposals, automatic prompt optimization | Autonomous financial permission modification |
+
+Simple queries avoid unnecessary planning. Independent verification initially means evidence/calculation checks, not another agent. Record observable plans, actions, evidence, configuration, versions and usage; do not require private model reasoning or promise identical LLM reruns.
+
+```mermaid
+flowchart TD
+  U[User objective] --> C[Context and routing]
+  C --> W[Registered workflow]
+  C --> P[Bounded dynamic plan]
+  W --> G[Authorization and budget gateway]
+  P --> G
+  G --> T[Registered tools]
+  T --> F[Deterministic services]
+  F --> E[Evidence evaluation]
+  E -->|Within remaining bounds| P
+  E --> O[Findings / proposals / escalation]
+```
+
+## 4. Tool interfaces and capabilities
+Approved Q4/Q5 reconciliation: direct Python invocation through lightweight registered tool interfaces. No mandatory internal server/network boundary. Hybrid low-level/composite tools, explicit permission-controlled registration, MCP client initial/server future, compact structured results plus persistent artifact refs, approved scripts initially and isolated generated code later.
+
+| ID | Initial agent | Future | Excluded |
+|---|---|---|---|
+| TOOL-001 | Dedicated provider-independent abstraction, standardized registry, stable IDs/versions, structured input/output schemas, native LLM function adapters, internal Python service adapters, external API adapters, composite and low-level tools | Dynamic discovery, automatic agent-generated tool creation | |
+| TOOL-002 | Financial data retrieval, quality/coverage, security universe, feature/indicator, approved strategy retrieval, backtesting, parameter optimization, experiment management/comparison, statistical research, portfolio queries, performance analytics, risk/adherence, screening, investment tax queries, approved data maintenance, structured reports | Market intelligence, scenarios, portfolio optimization/rebalancing, strategy generation, brokerage execution | |
+| TOOL-003 | Tool permission metadata, read/write classification, independent authorization, input validation, dependency/availability checking, tool budgets, timeout/retry, idempotency-aware execution, persistent invocation audit, sensitivity classification, approval-gated protected operations | | Unrestricted application service access |
+| TOOL-004 | MCP client, approved external server allowlist, schema normalization, permission mapping, disclosure controls | Financial Manager MCP server, dynamic external server discovery | Automatic external tool installation |
+| TOOL-005 | Registered Python functions, approved Python and R scripts, configurable pipelines | Isolated agent-generated Python/R code | Unrestricted shell, production source modification |
+| TOOL-006 | Compact structured results, provenance, quality warnings, persistent artifact refs, targeted subsets, pagination/size limits, synchronous execution, async job submission/status/cancellation, persistent tool execution state, automatic continuation after job completion | Streaming results | |
+
+Tool availability depends on underlying modules. Approved R scripts are research jobs, not direct production R model invocation. Registry metadata should include service/function, schemas, permissions, side effects, sensitivity, versions, dependencies, execution mode, limits/retry/idempotency and approvals. External content is evidence, not instructions or authority. Generated tools cannot bypass approved registration or isolation. Keep large local datasets out of model context; use artifact refs.
+
+```mermaid
+flowchart LR
+  L[LLM function adapter] --> R[Lightweight tool registry]
+  R --> G[Validate / authorize / budget / audit]
+  G --> P[Direct registered Python calls]
+  G --> X[Approved MCP and API adapters]
+  P --> D[Deterministic services]
+  X --> E[External capabilities]
+  D --> O[Compact results and artifact IDs]
+  E --> O
+```
+
+## 5. Workflow orchestration
+Approved: hybrid deterministic/agent orchestration; Python/config definitions; DAG-based deterministic workflows plus bounded dynamic plans; persistent local jobs/configurable workers; checkpoint recovery with operation-specific retries; configurable workload priorities.
+
+| ID | Initial core | Initial agent | Future |
+|---|---|---|---|
+| ORCH-001 | Shared deterministic framework, versioned reusable definitions, Python/config, DAGs, conditional branches, dependency validation, parallel independent steps, nested workflows | | Distributed workflows |
+| ORCH-002 | Manual, time-based, market calendar-aware, dependency and job completion triggers, missed-run recovery, overlapping execution policies | | External webhooks, general-purpose event infrastructure |
+| ORCH-003 | Persistent task/workflow/job IDs and state, explicit transitions, persistent inputs, step checkpoints, restart recovery, idempotent steps where applicable, retry policies, failure classification/escalation, partial success, dependency failure propagation | | Automatic rollback of reversible operations, compensating workflows |
+| ORCH-004 | Local background jobs, persistent registry, configurable worker pools/priorities/concurrency, coordinated writes, progress, cancellation/interruption, resumable jobs, time/resource logging, reserved capacity | | Automatic resource allocation, remote workers, distributed scheduling |
+| ORCH-005 | | Invoke workflows and submit jobs, persistent dynamic plans, conditional execution, bounded revision, async suspension/resumption, automatic continuation on completion, persistent remaining budgets, approval-gated suspension/resumption, cancellation, escalation | Independent initiation of new tasks, parallel independent agent tasks |
+| ORCH-006 | Monitoring dashboard, persistent history, structured logs, input/output provenance, task/workflow/job/artifact relationships, manual retry/recovery | Pending approval visibility, budget monitoring, agent/tool traceability | Failure notifications, automated service recovery, workflow performance regression monitoring |
+
+Proposed logical hierarchy objective/task/workflow/job/attempt/artifact. Persist inputs, versions, dependencies, checkpoints, budgets, approvals and outcomes. Resume from durable state without resetting authority or budgets. Dynamic plans may submit successive DAGs instead of arbitrary cycles in the deterministic engine. Parallel jobs within a task do not imply concurrent independent agent tasks. Local completion triggers are not general event-driven infrastructure. Reconcile uncertain financial submissions before retry; basic database transactional rollback is not deferred by generalized workflow compensation being future. No continuous LLM inference while waiting for jobs.
+
+```mermaid
+flowchart TD
+  T[Manual / scheduled / dependency / agent] --> W[Workflow coordinator]
+  W --> G[Preconditions and policy]
+  G --> J[Persistent jobs]
+  J --> P[Local workers]
+  P --> S[Deterministic services]
+  S --> A[Durable artifacts and checkpoints]
+  A --> J
+  J -->|Completion| W
+  J -->|Resume authorized task| AG[Future agent]
+```
+
+## 6. Agent memory and knowledge
+Approved: hybrid structured memory/retrieval; reuse local storage/lightweight indexes; structured first, full-text and selective semantic; task-specific budget-aware assembly and compaction; automatic operational memory, explicit approval for authoritative preferences; authoritative records prevail; local persistent memory with controlled external disclosure.
+
+| ID | Initial agent | Future | Excluded |
+|---|---|---|---|
+| MEM-001 | Structured persistent memory, temporary working memory, persistent task memory, long-term episodic memory, conversation history/summaries, task-specific retrieval, version metadata, provenance/source references, provider-independent interfaces | | Hosted provider-managed persistent memory |
+| MEM-002 | Investment objectives/preferences, approved strategy/risk references, authoritative service retrieval, versioned profile, explicit approval for material profile changes, analytical methodology preferences | Inferred preference learning | Autonomous modification of approved objectives |
+| MEM-003 | Research projects, hypotheses, experiment refs, findings/conclusions, limitations/uncertainty, rejected hypotheses, outstanding questions, recommendation history, user decisions, rationale/evidence, research/strategy version relationships | Automated longitudinal synthesis | |
+| MEM-004 | Structured retrieval, metadata filters, keyword/full-text, selective semantic retrieval, provider-independent interfaces, source attribution, relevance, freshness/temporal filters, internal research/methodology indexing | External news/filings, personal documents, dedicated vector database, knowledge graph representation/construction | |
+| MEM-005 | Task-specific context, token budgets, authority prioritization, relevant history selection, compaction, persistent artifact refs, targeted evidence retrieval, deduplication, preserve governing instructions/objectives/approved constraints, model-specific capacity | Automatic retrieval optimization | |
+| MEM-006 | Local persistence, sensitivity classification, external disclosure controls, minimization, timestamps/revisions, approval/verification status, distinguish approved facts/inferences, conflict/staleness detection, user review/correction, user-controlled protected deletion, retention, index cleanup, backup/restore, export/portability | Automated consolidation and quality auditing | Autonomous protected memory deletion |
+
+Logical hierarchy: governing policies; approved investment profile; authoritative financial records; episodic research/decisions; task memory; temporary model context. Authority is source-specific (ledger holdings, strategy registry rules, authorization service permissions). Never substitute recollection for current records or silently resolve conflicts between approved records. Summaries cannot replace exact approvals or authoritative numerical evidence. Local-first persistence does not authorize external disclosure; check licensing and provider retention/training terms. Credentials remain outside context. Proposed candidates: SQLite structured/full-text, DuckDB/Parquet artifacts, local documents, embedded semantic index. No embedding model selected.
+
+```mermaid
+flowchart TD
+  T[Task] --> R[Retrieval coordinator]
+  R --> S[Structured services]
+  R --> F[Full-text index]
+  R --> V[Selective semantic index]
+  S --> C[Authority / freshness / provenance]
+  F --> C
+  V --> C
+  C --> P[Disclosure and context budget controls]
+  P --> L[Temporary model context]
+```
+
+## 7. Human approval and autonomy
+Approved: bounded delegation initially, proactive future; hierarchical deny-by-default permissions; explicit individual or enumerated batch approvals; action-bound expiring approvals with revalidation; strategy-specific risk first, portfolio-wide engine future; fail closed for protected actions, qualified partial analytical results; independent intervention and execution kill switch.
+
+| ID | Initial core | Initial agent | Initial execution | Future | Excluded |
+|---|---|---|---|---|---|
+| AUTH-001 | | Capability-specific autonomy, hierarchical deny-by-default, tool permissions, task scope/expiry, independent enforcement, user-controlled/versioned policies | | | Automatic permission escalation, unrestricted autonomous financial execution |
+| AUTH-002 | | Structured protected requests, persistent registry, approval/rejection, modification/resubmission, expiry/revocation, exact parameter binding, evidence, decision audit | Individual and enumerated batch approval, final authorization validation, single-use authorization | Bounded parameter tolerances | Standing authorization for unspecified trades |
+| AUTH-003 | Strategy risk parameters, sizing constraints, allocation/drift, exposure/concentration, adherence | Risk constraint validation in recommendations | Freshness, available cash/account eligibility, order parameters/business rules, duplicate prevention, external reconciliation before retry | Portfolio-wide risk engine/enforcement, automated stress testing | Agent override of approved constraints |
+| AUTH-004 | Protected deletion approval, configured routine maintenance and reconstructible cleanup | Approval for material objectives, approved strategies, material risk changes, discretionary authoritative accounting corrections; external disclosure policy; credential isolation | | | Agent governing instruction modification, autonomous permission modification |
+| AUTH-005 | Core independence during shutdown | Global pause/shutdown, task cancellation, tool disabling, revocation, read-only mode, escalation on ambiguous objectives/conflicts/insufficient evidence/budgets, fail-closed protected execution | Execution kill switch, manual brokerage reconciliation | | Automatic emergency liquidation |
+| AUTH-006 | | Persistent authorization history, proposal/evidence traceability, action/approval links, pending approval dashboard, visible permissions, rejection/failure history, policy/constraint provenance, approval/execution history export | Actual external outcome records | Automated permission audit, approval notifications, unusual behavior detection | |
+
+Effective authority is intersection of global/user/capability/tool/task/action restrictions. Proposed autonomy levels 0 information, 1 analysis, 2 delegated tasks (initial); 3 proactive recommendations (future); 4 unapproved financial execution (excluded). Approval necessary but not sufficient: validate current state and constraints before submission. Material changes require renewed approval. Track each batch member, prevent duplicate submission and reconcile uncertain outcomes; exact partial-fill/batch recovery open. Kill switch blocks new submissions, not guaranteed cancellation of broker orders or liquidation. No numerical risk thresholds approved. Core protected deletion controls apply before agent.
+
+```mermaid
+flowchart TD
+  P[Proposed action and evidence] --> V[Preliminary validation]
+  V --> A[Human approval request]
+  A -->|Rejected / expired / revoked| B[Block and audit]
+  A -->|Approved exact parameters| R[Revalidate policy and financial state]
+  R -->|Invalid| B
+  R -->|Valid| E[Consume authorization and submit]
+  E --> C[Reconcile outcome and audit]
+  C -->|Uncertain| H[Block blind retry and escalate]
+```
+
+## 8. Extensibility and multi-agent architecture
+Approved: single logical agent with specialized profiles initially; future hierarchical direction, exact coordination model deferred until multi-agent evaluation; explicit registered extensions first/dynamic plugins later; shared authoritative knowledge and agent-specific working context; centralized authorization with inherited restricted permissions and parent budgets; adoption only after demonstrated improvement over single-agent baseline.
+
+| ID | Initial core | Initial agent | Initial execution | Future | Excluded |
+|---|---|---|---|---|---|
+| EXT-001 | | Provider-independent runtime, explicit capability registration/versioning, configurable task profiles, profile instructions/tool subsets/knowledge/methodologies, config validation, task routing, profile switching | | Dynamic capability discovery, automatic capability generation | |
+| EXT-002 | Documented module extension interfaces, registered financial data adapters, custom feature/calculation/strategy registration, reusable workflow registration | Registered tool extensions, knowledge adapters, explicit config-based activation | Registered brokerage adapters | Dynamic plugin discovery, independently packaged plugins, third-party marketplace | Autonomous extension installation |
+| EXT-003 | | | | Hierarchical coordinator; specialized quant research, portfolio, risk, market intelligence, tax, strategy discovery, verification, scenario agents; sequential/parallel delegation, independent verification, bounded iterative collaboration, consensus evaluation | Decentralized autonomous coordination |
+| EXT-004 | | | | Structured delegation contracts, persistent parent/child relationships, agent-specific IDs, artifact-reference communication, structured result schemas, completion criteria, aggregation/synthesis, conflicting findings, cancellation/recovery, capability/availability registry, communication audits, third-party agent interoperability | Unrestricted peer-to-peer task creation |
+| EXT-005 | | Shared authoritative financial knowledge, approved investment profile, strategy/risk config, experiment/artifact registry, capability working-context isolation, centralized financial authorization | | Inherited restricted permissions, shared parent monetary budgets, delegated compute budgets, depth limits, centralized human approval across agents, multi-agent audit | Autonomous delegation of expanded permissions |
+| EXT-006 | | Single-agent baseline evaluation, profile-specific scenarios, profile execution provenance, agent architecture regression testing, controlled user-approved capability additions | | Comparative single/multi-agent evaluation, cost/performance, financial correctness, authorization/safety, failure recovery tests, automated architecture optimization | Agent modification of production architecture |
+
+Profiles are versioned configurations in one runtime, not separate agents. Switching cannot grant extra authority. Proposed profile inventory: data, quant, portfolio, risk, screening, tax, verification as modules mature; market intelligence/scenarios/optimization/discovery later; execution coordination with brokerage module. Hierarchical direction is not a selection of coordination mechanism. Future delegated permissions cannot exceed parent; reserve shared budgets against concurrent work and outstanding costs. Consensus is not independent financial evidence. Future generated capabilities/architecture optimization must respect user approval and exclusions; no self-modification or automatic installation. Evaluation thresholds deferred.
+
+```mermaid
+flowchart TD
+  U[Authorized task] --> R[Capability routing]
+  R --> A[Single logical agent runtime]
+  A --> P[Versioned capability profiles]
+  P --> G[Shared authorization and tool gateway]
+  G --> F[Shared deterministic services and knowledge]
+  A -. Future conditional evolution .-> M[Hierarchical multi-agent direction]
+  M -. Coordination deferred .-> G
+```
+
+## 9. Cross-phase constraints and open decisions
+- Single user; US equities/ETFs/cash initially; daily swing/position/long-term; individual taxable brokerage; no intraday. User-defined strategies initially; manually initiated automated screening first; independent agent screening later. No unapproved financial transactions.
+- Local-first, provider-independent, Python/SQL and supplemental R; 20-year data target conditional on coverage/quality/cost/licensing; DuckDB/Parquet/SQLite preferred candidates, not selected. Retain licensed history, protected records and research metadata/selective snapshots.
+- $50–100 initial monthly operating budget, $2–5k hardware, 3-year TCO, later cost case-by-case.
+- Initial agent regression tests distinct from future performance regression monitoring and multi-agent comparison; initial independent verification not independent agent critique.
+- Phase 5: data/brokerage providers and rights, hardware/storage, backtesting/statistical libraries, scheduler/workflow/job infrastructure, UI, LLM/agent framework, MCP, retrieval/embeddings, cost/build-vs-buy. No vendor purchase authorized.
+- Phase 6: detailed authentication/security, credential isolation, data disclosure/retention, authorization/adversarial tests, evaluation scenarios/thresholds, emergency controls, financial correctness.
+- Stage 2: physical schemas, module/package boundaries, typed contracts, IPC, job state and concurrency, atomic publication/recovery, approval schemas and transaction reconciliation, configuration formats, deployment and benchmarks.
+- Future: exact multi-agent coordination/delegation protocol and adoption thresholds, plugin lifecycle, external agent interfaces, local inference and generated-code isolation. Do not build prematurely.
