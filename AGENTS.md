@@ -10,8 +10,9 @@ Before beginning implementation, review:
 - docs/REQUIREMENTS.md
 - docs/DATA_ARCHITECTURE.md
 - docs/ARCHITECTURE.md (TODO)
-- docs/PLANS.md (TODO)
+- docs/TECHNOLOGY_SELECTION.md (TODO)
 - docs/DECISIONS.md (TODO)
+- docs/PLANS.md (TODO)
 - docs/EVALUATION.md (TODO)
 
 ## Engineering Standards
