@@ -11,7 +11,7 @@ Financial Manager is a personal portfolio agent for a single user. Its purpose i
 - Independently keep financial data stores up to date.
 - Backtest user-defined strategies using daily historical data.
 - Surface key portfolio and strategy metrics in a dashboard to support buy and sell decisions.
-- Screen stocks autonomously against predefined strategy rules.
+- Screen stocks automatically against predefined strategy rules when manually initiated in the initial screening module; independently initiated agent screening is a future capability.
 - Organize holdings by strategy across brokerage accounts. Preserve the option to consolidate at a broker with stronger API access.
 - Support investment tax accounting. Extend coverage later to tax optimization and broader personal tax planning and preparation.
 - Over time, propose trade opportunities and execute a trade only after the user explicitly approves it.

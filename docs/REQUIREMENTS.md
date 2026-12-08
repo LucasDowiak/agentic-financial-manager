@@ -2,20 +2,20 @@
 
 *Stage 1 · Conceptual planning · Phase 2 answers*
 
-The [Phase 1 goals and capabilities](GOALS_AND_CAPABILITIES.md) establish scope and MVP priority. **Initial** and **Future** below indicate rollout timing.
+The [Phase 1 goals and capabilities](GOALS_AND_CAPABILITIES.md) establish scope and MVP priority. **Initial** means the first release of the corresponding application module, not necessarily the first platform release. **Future** denotes subsequent capabilities.
 
 ## Deployment and development
 
 | Area | Initial | Future or open |
 | --- | --- | --- |
 | Deployment | Local access on macOS. An Apple Mac mini or Mac Pro is the intended local server. | Hybrid local and cloud deployment. Cloud provider undecided. |
-| Languages and structure | Python, SQL, type hints, modular Python packages | JavaScript/TypeScript, Jupyter |
+| Languages and structure | Python as the primary application language, SQL as the primary query language, R for supplemental statistical research, type hints, modular Python packages | JavaScript/TypeScript, Jupyter, direct production invocation of R models |
 | Development workflow | Git/GitHub, unit and integration tests, linting and formatting. VS Code is the preferred IDE. | Containers, CI/CD, infrastructure as code |
 | Security | Detailed security requirements are deferred to Phase 6. | Phase 6 defines the security requirements. |
 
 ## Financial data
 
-- **Initial.** Historical market data, benchmark and index data, and point-in-time history. Cover 20 years of daily history with coverage of major U.S. indices, including the Russell 2000. Refresh daily and on demand.
+- **Initial.** Historical market data, benchmark and index data, and point-in-time history. Target 20 years of daily history where available and justified by provider coverage, data quality, licensing, and cost. Include coverage of major U.S. indices, including the Russell 2000, subject to those conditions. Refresh daily and on demand.
 - **Future.** Fundamentals, filings, macroeconomic data, brokerage data, security reference data, events, news and sentiment, and personal documents.
 
 ## Quantitative research and backtesting
@@ -46,7 +46,7 @@ The [Phase 1 goals and capabilities](GOALS_AND_CAPABILITIES.md) establish scope 
 | Area | Initial | Future |
 | --- | --- | --- |
 | Triggers | Manual, scheduled, and dependency-driven workflows using a lightweight local-first scheduler | Event-driven and agent-driven workflows |
-| Workflows | Daily ingestion, backfills, data validation, indicator updates, portfolio valuation and tax calculations | Scheduled backtests, screening and report generation |
+| Workflows | Daily ingestion, backfills, data validation, indicator updates, portfolio valuation, tax calculations, and manually initiated automated stock screening | Scheduled backtests, scheduled stock screening, independently initiated agent screening, and scheduled report generation |
 | Job controls | Idempotency, retries, checkpoints, execution history and logging, concurrency controls, missed-run recovery, market calendar awareness, monitoring dashboard | Automated resource management and failure notifications |
 
 ## Performance and scalability
