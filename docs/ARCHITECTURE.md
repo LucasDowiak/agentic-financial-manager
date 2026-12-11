@@ -224,8 +224,8 @@ flowchart TD
 Approved Q5.1–4 are recorded in TECHNOLOGY_SELECTION.md; these refinements supersede only identified earlier requirements. Existing agent, tool, memory, orchestration and authority requirements remain intact.
 
 - DEC-003 (priority clarification)/FIN-004: early narrow deterministic Schwab execution after research, minimal accounting, read-only connection, local simulation/shadow. No agent or full portfolio/tax dependency. Strategy-integrated manual initiation, qualified long-only whole-share day market/limit orders in regular session, exact individual or enumerated batch approval with expiry, revocation, single use and final validation. No blind replay; reconcile uncertain broker state. Lightweight simulation initial execution, comprehensive paper trading future. Schwab-py behind provider-independent adapter; manual Fidelity/Vanguard initially. Agent brokerage tools remain future, independent of early deterministic execution.
-- ARCH-002/004/FIN-003: Mac Studio Max after Intel development; DuckDB/Parquet and SQLite initially, PostgreSQL when justified; bounded local multiprocessing, workload priority, protected financial capacity, controlled writes and consistent dataset revision references. Exact resource controls and physical schemas Stage 2; financial monetary records exact decimal/fixed-point. Restic application-aware local backup and verified financial recovery; restore with live submissions disabled and old approvals invalidated, reconcile broker before explicit resumption. Time Machine complementary.
-- FIN-001/004/005: shared versioned feature and metric definitions, hybrid native/adopted research computation and replaceable backtesting engines. R first-class research and optimization, registered independent workflows, existing R code prioritized, Posit snapshots. Qualified portable parameters/signals/targets permitted at initial execution, Python authoritative sizing/risk/order/authorization/reconciliation. Direct production invocation of R remains future; missing/stale/invalid R artifacts block affected proposals only. Model qualification, deployment approval and exact financial transaction authorization are separate. Preserve experiment/model/strategy/deployment/signal/order/fill lineage. Recalibration manual initially. No universal requirement to port research to Python. Specific models, indicators, cache, library selection and tracking implementation determined in strategy R&D.
+- ARCH-002/004/FIN-003: Mac Studio Max after Intel development; DuckDB and Parquet for canonical analytical datasets, SQLite for transactional state initially, PostgreSQL when justified; bounded local multiprocessing, workload priority, protected financial capacity, controlled writes and consistent dataset revision references. Exact resource controls and physical schemas Stage 2; financial monetary records exact decimal/fixed-point. Restic application-aware local backup and verified financial recovery; restore with live submissions disabled and old approvals invalidated, reconcile broker before explicit resumption. Time Machine complementary.
+- FIN-001/004/005: shared versioned feature and metric definitions, hybrid native/adopted research computation and replaceable backtesting engines. R first-class research and optimization, registered independent workflows, existing R code prioritized, Posit snapshots. Qualified portable parameters/signals/targets permitted at initial execution, Python authoritative sizing/risk/order/authorization/reconciliation. Direct production invocation of R remains future; missing/stale/invalid R artifacts block affected proposals only. Model qualification, deployment approval and exact financial transaction authorization are separate. Preserve experiment/model/strategy/deployment/signal/order/fill lineage. Recalibration manual initially. No universal requirement to port research to Python. Defer indicator prioritization, the specific indicator inventory, caching, model and library selection, and tracking implementation to strategy R&D.
 - ORCH-001–006 unchanged. Q5.5.1 framework not selected; Prefect is only a proposed candidate. Local scheduler, persistent jobs, workflow recovery and monitoring design remain open. Framework never owns authoritative financial records or authorizes transactions.
 
 ```mermaid
@@ -236,7 +236,12 @@ flowchart TD
   P --> V[Deterministic Python financial validation]
   V --> S[Local simulation and shadow]
   V --> A[Exact independent human authorization]
-  A --> B[Schwab adapter and reconciliation]
+  A -->|Approved exact parameters| RV[Revalidate authorization and current financial state]
+  A -->|Rejected, expired or revoked| X[Block and audit]
+  RV -->|Invalid| X
+  RV -->|Valid| C[Consume single-use authorization]
+  C -->|Consumed| B[Schwab submission and reconciliation]
+  C -->|Unavailable| X
   S --> F[Research feedback]
   B --> F
   F --> R

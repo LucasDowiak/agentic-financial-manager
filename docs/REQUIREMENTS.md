@@ -25,7 +25,7 @@ The [Phase 1 goals and capabilities](GOALS_AND_CAPABILITIES.md) establish scope 
 | Area | Initial | Future |
 | --- | --- | --- |
 | Strategy definition and execution | Support project-owned Python/configuration strategies and qualified language-independent R-generated model parameters/signals/targets, hybrid vectorized and event-driven backtesting with replaceable engines, multiple securities, transaction costs and slippage. | Multi-strategy backtests, short selling, margin and leverage |
-| Research and evaluation | Technical and custom indicators, statistical modeling and optimization in Python or R, walk-forward validation, experiment tracking and visualization. Specific indicators, caching, models, libraries, tracking framework and engine selection driven by strategy R&D. | Machine learning |
+| Research and evaluation | Technical and custom indicators, statistical modeling and optimization in Python or R, walk-forward validation, experiment tracking and visualization. Defer indicator prioritization, the specific indicator inventory, caching, models, libraries, tracking framework, and engine selection to strategy R&D. | Machine learning |
 
 ## Portfolio accounting and analysis
 
@@ -48,12 +48,12 @@ The [Phase 1 goals and capabilities](GOALS_AND_CAPABILITIES.md) establish scope 
 | Area | Initial | Future |
 | --- | --- | --- |
 | Triggers | Manual, scheduled, and dependency-driven workflows using a lightweight local-first scheduler | Event-driven and agent-driven workflows |
-| Workflows | Daily ingestion, backfills, data validation, indicator updates, portfolio valuation, tax calculations, and manually initiated automated stock screening | Scheduled backtests, scheduled stock screening, independently initiated agent screening, and scheduled report generation |
+| Workflows | Daily ingestion, backfills, data validation, updates for indicators selected during strategy R&D, portfolio valuation, tax calculations, and manually initiated automated stock screening | Scheduled backtests, scheduled stock screening, independently initiated agent screening, and scheduled report generation |
 | Job controls | Idempotency, retries, checkpoints, execution history and logging, concurrency controls, missed-run recovery, market calendar awareness, monitoring dashboard | Automated resource management and failure notifications |
 
 ## Performance and scalability
 
-- **Initial.** Vectorized computation, local multiprocessing and parallelism, incremental processing, caching, and memory-efficient execution. Support background jobs, progress monitoring, cancellation, resumable experiments, configurable worker counts, standardized benchmarks, and execution and resource logging.
+- **Initial.** Vectorized computation, local multiprocessing and parallelism, incremental processing, and memory-efficient execution. Caching is deferred to strategy R&D. Support background jobs, progress monitoring, cancellation, resumable experiments, configurable worker counts, standardized benchmarks, and execution and resource logging.
 - **Future.** GPU, distributed, remote and cloud execution, automated resource allocation and scaling, storage monitoring, and performance regression testing.
 
 ### Provisional benchmarks
@@ -64,7 +64,7 @@ Targets remain provisional until representative workloads, hardware, measurement
 | --- | --- |
 | Dashboard load | Under 3 seconds |
 | Typical analytical query | Under 2 seconds |
-| Daily market data update and indicator refresh | Under 5 minutes |
+| Daily market data update and refresh of indicators selected during strategy R&D | Under 5 minutes |
 | Portfolio valuation | Under 10 seconds |
 | Vectorized backtest | Under 10 seconds |
 | Event-driven backtest | Under 60 seconds |
@@ -98,7 +98,7 @@ Database engines and providers selected in Phase 5: DuckDB, Parquet, SQLite init
 Approved selections and rationale: TECHNOLOGY_SELECTION.md, Q5.1–4. These amend only the identified Phase 2 requirements.
 
 - Early sequence: data → quantitative research → minimal portfolio accounting → Schwab read-only → local simulation/shadow → limited strategy-integrated live execution with explicit approvals → research feedback → broader platform. Full portfolio, tax and agent modules not prerequisites. Lightweight simulation initial execution; comprehensive paper trading future. Scope and controls in Q5.2.5; market/limit day orders, whole shares, regular session, long-only, manual initiation, individual/enumerated batch exact expiring single-use approvals and reconciliation. No standing authority, blind replay, numerical risk limits or real trade testing approved.
-- Selected infrastructure: Mac Studio Max after Intel development; DuckDB, Parquet canonical datasets, selective DuckDB caching, SQLite transactions, PostgreSQL when justified, controlled local multiprocessing/workload isolation, Restic local backup. Physical design, compatibility and tests pending.
-- Research: hybrid Polars/pandas, NumPy/PyArrow/SciPy, conditional Numba; project-owned feature/metric definitions and backtest contracts; specific indicator inventory/cache, model families, optimization algorithms and specialized packages driven by strategy R&D. R first-class research and optimization; prioritize reuse of existing R code. Posit Public Package Manager date-pinned CRAN snapshots. Exact tracking framework deliberately deferred, not tracking requirements. Research environment version metadata and snapshot baselines initial; comprehensive dependency lifecycle management remains future. Qualified portable model parameters/signals/targets may support initial execution; direct production R invocation future. Python financial core independent of R. Macro data infrastructure remains future unless amended.
+- Selected infrastructure: Mac Studio Max after Intel development; DuckDB and Parquet canonical analytical datasets, SQLite transactions, PostgreSQL when justified, controlled local multiprocessing/workload isolation, Restic local backup. Physical design, compatibility and tests pending.
+- Research: hybrid Polars/pandas, NumPy/PyArrow/SciPy, conditional Numba; project-owned feature/metric definitions and backtest contracts; indicator prioritization, the specific indicator inventory, caching, model families, optimization algorithms, and specialized packages deferred to strategy R&D. R first-class research and optimization; prioritize reuse of existing R code. Posit Public Package Manager date-pinned CRAN snapshots. Exact tracking framework deliberately deferred, not tracking requirements. Research environment version metadata and snapshot baselines initial; comprehensive dependency lifecycle management remains future. Qualified portable model parameters/signals/targets may support initial execution; direct production R invocation future. Python financial core independent of R. Macro data infrastructure remains future unless amended.
 - Exact monetary representation and deterministic accounting required; formal precision standards and comprehensive cross-engine validation future, detailed Stage 2 rounding/tolerances. Restore with execution disabled, invalidate old approvals, reconcile before explicit reactivation. No automatic financial replay.
 - Q5.5.1 orchestration remains unanswered. Existing ORCH requirements preserved. Q5.9 direct expenditure and separate economic TCO assessment; no procurement authorized.

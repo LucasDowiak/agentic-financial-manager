@@ -59,12 +59,12 @@ Earlier DEC-001–027 retained for history. Q identifiers stable for traceabilit
 | Q5.3.1 | Mac Studio Max after transitional Intel development. |
 | Q5.3.2 | DuckDB analytical engine. |
 | Q5.3.3 | SQLite initially, PostgreSQL when justified. |
-| Q5.3.4 | Parquet authoritative + selective DuckDB persistence (finalizes DEC-011 direction). |
+| Q5.3.4 | DuckDB and Parquet canonical analytical persistence, with authority defined per dataset (finalizes DEC-011 direction). |
 | Q5.3.5 | Controlled local multiprocessing, workload isolation and resource budgets (DEC-020). |
 | Q5.3.6 | Restic application-aware local backup; Time Machine complementary. |
 | Q5.4.1 | Python-primary with registered R workflows (DEC-004). |
 | Q5.4.2 | Hybrid Polars/pandas, NumPy/PyArrow/SciPy. |
-| Q5.4.3 | Hybrid indicators/project-owned registry; prioritize/cache during strategy R&D. |
+| Q5.4.3 | Hybrid indicators and project-owned registry. Defer indicator prioritization, the specific indicator inventory, and caching to strategy R&D. |
 | Q5.4.4 | Project-owned hybrid backtesting and replaceable engines; engine adoption deferred to strategy needs (DEC-006). |
 | Q5.4.5 | Hybrid statistical/optimization; R first-class and preferred where appropriate, reuse existing code; package list non-exhaustive. |
 | Q5.4.6 | Deliberately defer experiment tracking framework; Posit Public Package Manager snapshots selected. |
