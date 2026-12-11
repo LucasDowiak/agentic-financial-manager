@@ -108,7 +108,7 @@ Proposed lifecycle classes: authoritative canonical data; irreplaceable user rec
 | Quality thresholds and historical refresh intervals | Provider evaluation / Stage 2 |
 | Retention periods, archival and backup implementation | Provider/storage evaluation / Stage 2 |
 
-Phase 5 provider and storage selections are approved in TECHNOLOGY_SELECTION.md; no paid subscription, hardware purchase, or physical database design is authorized. Proposed implementation details are distinguished from selected requirements above. Deterministic security and testing will be addressed in Phase 6; agent-specific authorization design deferred until deterministic development and validation.
+Phase 5 provider and storage selections are approved in TECHNOLOGY_SELECTION.md; no paid subscription, hardware purchase, or physical database design is authorized. Proposed implementation details are distinguished from selected requirements above. Deterministic security and testing requirements are approved in EVALUATION.md; agent-specific authorization design deferred until deterministic development and validation.
 
 ## 10. Phase 5 checkpoint amendments (2026-12-11)
 
@@ -121,3 +121,14 @@ Q5.4: hybrid Polars/pandas/NumPy/PyArrow/SciPy, project-owned feature/metric def
 ## 11. Phase 5 completion integration (2026-12-11)
 
 Shared project-owned financial calendar (Q5.5.2), Prefect orchestration with controlled publication, durable domain checkpoints and recovery (Q5.5.1–4), project-owned data-quality monitoring (Q5.5.5), portable resolved configuration and native export contracts (Q5.6.3/5), structured logs and independent audit (Q5.6.6) integrate with this data architecture. Domain services retain authority; Prefect run success is not evidence of data acceptance. Publication and checkpoints require verified committed revisions, preserve prior valid revisions, and respect licensed retention. Export metadata preserves financial semantics and licensing. No data storage/schema change or new dataset acquisition authorized. See TECHNOLOGY_SELECTION.md and PHASE5_COMPLETION.md.
+
+## 12. Phase 6 data qualification and lifecycle amendments (2026-12-11)
+
+EVALUATION.md §§4–6, 9–10 governs qualification depth. Approved provider, storage and canonical price choices unchanged. Qualification is not yet empirically established.
+
+- Q6.4.1: targeted empirical qualification of coverage across cap sizes, identifiers/lifecycle, point-in-time availability, delistings/terminal outcomes, corporate actions and price basis, benchmark semantics, sampled independent references, licensing/retention, API reliability and throughput. Qualify by dataset and interval before dependent use; shorten unsupported history rather than assume coverage. Comprehensive cross-provider reconciliation/scorecards future.
+- Q6.4.2: severity-based acceptance and downstream enforcement, automated ingestion/transformation checks, quarantine, targeted reprocessing, auditable corrections and quality dashboard. Exact severity mappings and tolerances remain open. Comprehensive automated remediation future.
+- Q6.4.3: canonical correction history, fingerprints, selective snapshots and sufficient retained inputs for reproducible experiments, experiment lineage, affected derived-data invalidation/recomputation and outdated research flags. No silent replacement of historical experiment results; full bitemporal/revision retention and automatic experiment reruns future.
+- Q6.5.3/Q6.6.3: documented units and precision, exact monetary representation where relevant, numerical tolerances, Python/R artifact schema/provenance and reproducibility. Stage 2 defines physical schema and qualification fixtures; specialized features, caching, engines and experiment tracking remain strategy-driven.
+- Q6.9: encrypted application-consistent Restic backups, coordinated SQLite/DuckDB/Parquet recovery and periodic restoration checks, dataset-specific backup cadence. Prioritize irreplaceable records/licensed history and designated research artifacts; exact schedules, retention and RPO/RTO remain Stage 2. Financial reconciliation before resumption, invalidate old approvals; no replay.
+- Q6.10: basic Intel performance testing, representative workload benchmarks on Mac Studio before binding numerical targets. No procurement or implementation authorized.

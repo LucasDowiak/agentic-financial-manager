@@ -14,7 +14,7 @@ Before beginning implementation, review:
 - docs/PHASE5_COMPLETION.md
 - docs/DECISIONS.md
 - docs/PLANS.md (TODO)
-- docs/EVALUATION.md (TODO)
+- docs/EVALUATION.md
 - docs/DOCUMENT_INDEX.md
 - docs/PROJECT_STATUS.md
 - docs/HANDOFF.md
@@ -23,20 +23,22 @@ Before beginning implementation, review:
 - Use Python as the primary application language and explicit type annotations.
 - Use SQL as the primary query language and R as a first-class research and optimization language. Reuse existing R research where appropriate; use date-pinned Posit Public Package Manager CRAN snapshots. Qualified portable R-generated parameters, signals and targets may support initial execution; direct production invocation of R models remains future. Python financial services remain independent of R.
 - Separate model inference, orchestration, tools, persistence, and application interfaces. No LLM or agent dependency in deterministic services.
-- Avoid hardcoded configuration. Never commit credentials or API keys. Provide appropriate structured logging and error handling.
-- Preserve authoritative financial state and financial audit separately from operational telemetry. Enforce exact transaction-specific human authorization, revalidation and reconciliation through independent services.
+- Avoid hardcoded configuration. Never commit credentials or API keys. Provide appropriate structured logging and error handling. Exclude all PII, NPI and credentials from operational logs; use permitted safe fields rather than a classification policy engine.
+- Preserve authoritative financial state and financial audit separately from operational telemetry. Enforce exact transaction-specific human authorization, revalidation and reconciliation through independent services. Apply configurable pre-trade controls, staged approval, persistent manual/automatic suspension and safe recovery as defined in EVALUATION.md.
+- Use application-enforced, capability-based boundaries, baseline security checks, hybrid authentication, managed credential lifecycle and uniform protection. Logical boundaries are not OS sandboxes. Risk-based threat modeling deferred until agent workflow design; risk-based test coverage is required now.
 
 ## Development Workflow
 - Finish deterministic source-of-truth Markdown files before moving on to milestone implementation. Unfinished Markdown files have a parenthetical (TODO). Agent-specific planning intentionally deferred, not a blocker for deterministic implementation.
 - Implement one approved milestone at a time. Do not implement unapproved architectural changes.
-- Write unit and integration tests. Run relevant tests before completing a milestone.
+- Write unit and integration tests. Run relevant tests before completing a milestone. Follow EVALUATION.md for mandatory financial/data/research/security/recovery qualification; basic general application testing and flexible coverage elsewhere. No arbitrary coverage target.
+- Use basic performance measurements on Intel Macs; workload-based benchmarks on Mac Studio. Prior numerical targets remain provisional until representative Mac Studio measurements establish binding targets.
 - Update PLANS.md with implementation progress. Record architectural changes in DECISIONS.md.
 
 ## Definition of Done
-- Acceptance criteria are satisfied.
-- Relevant software tests pass, including deterministic financial correctness, security and reliability where applicable.
+- Basic acceptance: approved requirements and applicable acceptance criteria are satisfied; relevant tests pass; manually review the milestone.
+- Mandatory domain tests and qualification remain required where applicable, including deterministic financial correctness, data/provider suitability, security, authorization, and recovery. Unknown mandatory qualification is not pass; do not enable affected operations on failure. Separate deployment approval from exact transaction approval. No formal additional release certification process is initially required.
 - Documentation reflects the implementation.
 - Agent evaluations meet defined thresholds only for later agent milestones after agent-specific planning; not a deterministic milestone prerequisite.
 
-## Phase 5 completion guardrails
-Planning remains Stage 1. Phase 5 complete for deterministic scope; resume Phase 6 deterministic security/testing/evaluation. Q5.7.1 future provider selection strategy approved, Q5.7.2 onward and Q5.8 deferred, agent-specific Phase 6 deferred. Do not implement LLM/MCP/agent/memory dependencies before deterministic platform developed and validated and later planning approved. Review TECHNOLOGY_SELECTION.md and TECHNOLOGY_EVALUATIONS.md; use approved choices, not candidate lists as dependency mandates. Defer indicator prioritization, specific inventory, caching, strategy-specific models, backtesting packages and experiment tracking framework selection until strategy R&D. Keep deterministic services independent of orchestration, agent and optional R runtime; qualified R artifacts are inputs, never financial authorization. Early narrow Schwab execution does not bypass exact individual/enumerated batch human authorization, revalidation or reconciliation. Do not implement until remaining deterministic planning phases and Stage 2 milestones are approved.
+## Phase 5–6 completion guardrails
+Planning remains Stage 1. Phases 5 and 6 complete for deterministic scope; resume Phase 7 deterministic roadmap, then Stage 2 detailed technical planning. Q5.7.1 future provider selection strategy approved, Q5.7.2 onward and Q5.8 deferred, agent-specific Phase 6 deferred. Do not implement LLM/MCP/agent/memory dependencies before deterministic platform developed and validated and later planning approved. Review TECHNOLOGY_SELECTION.md and TECHNOLOGY_EVALUATIONS.md; use approved choices, not candidate lists as dependency mandates. EVALUATION.md defines approved qualification requirements, not executed tests or detailed physical design. Defer indicator prioritization, specific inventory, caching, strategy-specific models, backtesting packages and experiment tracking framework selection until strategy R&D. Keep deterministic services independent of orchestration, agent and optional R runtime; qualified R artifacts are inputs, never financial authorization. Early narrow Schwab execution does not bypass exact individual/enumerated batch human authorization, revalidation or reconciliation. Do not implement until remaining deterministic planning phases and Stage 2 milestones are approved. No purchases, subscriptions or live trades authorized.

@@ -31,7 +31,7 @@
 | DEC-026 | 4 Q8 | Single agent specialized profiles, explicit extensions, shared knowledge | Specialization without multiple runtimes |
 | DEC-027 | 4 Q8 | Future hierarchical direction conditional on demonstrated benefits | Coordination deferred, no decentralized autonomous coordination, inherited restrictions/budgets |
 
-Deferred: see DATA_ARCHITECTURE.md §9, ARCHITECTURE.md §9, and TECHNOLOGY_SELECTION.md for current selections, conditional candidates and open work. Phase 5 complete for deterministic scope; agent planning deferred. Phase 6 deterministic security/evaluation, Phase 7 deterministic roadmap, Stage 2 detailed technical planning. No purchase or implementation milestone authorized.
+Deferred: see DATA_ARCHITECTURE.md §9, ARCHITECTURE.md §9, and TECHNOLOGY_SELECTION.md for current selections, conditional candidates and open work. Phases 5 and 6 complete for deterministic scope; agent planning deferred. Phase 7 deterministic roadmap next, Stage 2 detailed technical planning. No purchase or implementation milestone authorized.
 
 ## Phase 5 checkpoint decisions (2026-12-11)
 
@@ -93,3 +93,40 @@ Earlier checkpoint ended before Q5.5.1; superseded by the completion decisions b
 | Q5.9 | A: Approve consolidated deterministic technology stack and provisional direct TCO; defer detailed engineering estimates. See PHASE5_COMPLETION.md for two capital scenarios, assumptions and qualification. No procurement authorization. |
 
 Phase 5 complete under revised scope. Phase 6 deterministic security/testing/evaluation next; Phase 7 deterministic roadmap; Stage 2 technical planning then Stage 3 incremental implementation. All other approved requirements and earlier rationale retained. DEC-028 is a newly assigned traceability ID for the explicit user decision, not a new substantive requirement. No implementation, subscription, purchase or live financial action authorized.
+
+## Phase 6 completion decisions (2026-12-11)
+
+All 28 requirements decisions approved; EVALUATION.md is authoritative for the detailed requirements and boundaries. No empirical test or live transaction conducted. Q identifiers retained for traceability.
+
+| ID | Approved choice | Rationale / constraint |
+|---|---|---|
+| Q6.1.1 | B — Application-enforced security | Lightweight application enforcement; no extensive isolation requirement. |
+| Q6.1.2 | B — Capability-based boundaries | Explicit component access and protected financial interfaces; physical enforcement later. |
+| Q6.1.3 | A — Baseline security initially | Initial speed; risk-based threat modeling when agent workflow design resumes. |
+| Q6.2.1 | C — Hybrid authentication | Routine OS access plus sensitive-operation authentication; approval remains separate. |
+| Q6.2.2 | B — Managed credential lifecycle | Secure storage, supported renewal, expiry/revocation and fail-closed brokerage. |
+| Q6.2.3 | A — Uniform protection | Prioritize speed; exclude all PII/NPI from operational logs; separate protected audit. |
+| Q6.3.1 | B — Configurable rule-based controls | Order, position, daily and strategy constraints; numeric limits deferred. |
+| Q6.3.2 | B — Staged authorization | Persistent exact proposals, review, single use, revalidation and reconciliation. |
+| Q6.3.3 | B — Manual and automatic suspension | Persistent manual/automatic suspension; explicit reconciled resumption. |
+| Q6.4.1 | B — Targeted empirical qualification | Dataset/interval qualification, coverage/PIT/rights and independent samples. |
+| Q6.4.2 | B — Severity-based enforcement | Quality checks, quarantine and downstream enforcement; remediation future. |
+| Q6.4.3 | B — Selective version retention | Correction lineage and sufficient selected snapshots; comprehensive revisions future. |
+| Q6.5.1 | B — Reference-based validation | Independent reference tests, invariants and edge cases. |
+| Q6.5.2 | B — Lifecycle integrity testing | Atomicity, reconciliation, failure and recovery tests. |
+| Q6.5.3 | B — Domain-specific precision standards | Lightweight initial domain conventions; comprehensive numerical assurance future. |
+| Q6.6.1 | B — Reference and scenario-based validation | Known outcomes, bias, timing, fees, accounting and reproducibility. |
+| Q6.6.2 | B — Structured statistical validation | Out-of-sample/walk-forward, sensitivity and diagnostics in Python/R. |
+| Q6.6.3 | B — Artifact-based reproducibility | Code/data/environment lineage and on-demand reproduction; tracking framework deferred. |
+| Q6.6.4 | B — Progressive execution qualification | Simulation/shadow, deployment approval, exact authorized live execution and feedback. |
+| Q6.7.1 | A — Basic application testing | Unit/basic integration/manual interface tests; mandatory domain tests preserved. |
+| Q6.7.2 | B — Targeted automated validation | Automated report/export accuracy; visual inspection manual. |
+| Q6.8.1 | B — Scenario-based reliability testing | Targeted failure, retry, checkpoint, scheduling and idempotency tests. |
+| Q6.8.2 | B — Targeted monitoring validation | Critical monitoring, audit completeness and sensitive-log exclusion. |
+| Q6.9.1 | B — Application-aware recovery validation | Coordinated encrypted restoration, reconciliation and approval invalidation. |
+| Q6.9.2 | B — Dataset-specific schedule | Dataset-specific cadence; exact RPO/RTO, retention and schedules deferred. |
+| Q6.10.1 | A → B — Hardware-stage qualification | Basic Intel performance, workload benchmarks on Mac Studio; targets provisional. |
+| Q6.10.2 | B — Risk-based test coverage | Mandatory risk-based domain tests; flexible general coverage; no arbitrary percentage. |
+| Q6.10.3 | A — Basic milestone acceptance | Basic requirements/tests/manual review; mandatory existing qualification preserved. |
+
+Reconciliation: Q6.5.3 supersedes earlier future-only precision standards with lightweight initial domain conventions; comprehensive numerical assurance future. Q6.4.2/Q6.5.2 confirm targeted automated data/integrity tests initial; comprehensive integrity automation future. Q6.2.3 excludes sensitive operational logging without discarding protected financial audit. Q6.1.3 defers formal risk-based threat modeling until agent workflows; Q6.10.2 risk-based test coverage remains initial. Q6.7.1 basic application testing and Q6.10.3 basic acceptance do not waive earlier mandatory financial/data/security/recovery qualification. Q6.10.1 hardware-staged performance methodology reconciles REC-005; targets still provisional. DEC-028 and all prior agent conceptual requirements/technology deferrals preserved. No new technology selections or acquisition approval. Phase 7 deterministic roadmap next; Stage 2 and implementation require later approval.
