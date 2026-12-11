@@ -1,6 +1,6 @@
 # Financial Manager — Requirements
 
-*Stage 1 · Conceptual planning · Phase 2 answers*
+*Stage 1 · Conceptual planning · Phase 2 answers, amended through Phase 5 Question 4 (2026-12-11)*
 
 The [Phase 1 goals and capabilities](GOALS_AND_CAPABILITIES.md) establish scope and MVP priority. **Initial** means the first release of the corresponding application module, not necessarily the first platform release. **Future** denotes subsequent capabilities.
 
@@ -8,22 +8,24 @@ The [Phase 1 goals and capabilities](GOALS_AND_CAPABILITIES.md) establish scope 
 
 | Area | Initial | Future or open |
 | --- | --- | --- |
-| Deployment | Local access on macOS. An Apple Mac mini or Mac Pro is the intended local server. | Hybrid local and cloud deployment. Cloud provider undecided. |
-| Languages and structure | Python as the primary application language, SQL as the primary query language, R for supplemental statistical research, type hints, modular Python packages | JavaScript/TypeScript, Jupyter, direct production invocation of R models |
+| Deployment | Local access on macOS. Begin development on existing Intel Macs for weeks/months; target dedicated Mac Studio Max (exact configuration deferred). | Hybrid local and cloud deployment. Cloud provider undecided. |
+| Languages and structure | Python as the primary application language, SQL as the primary query language, R as a first-class statistical research and optimization language, type hints, modular Python packages | JavaScript/TypeScript, Jupyter, direct production invocation of R models |
 | Development workflow | Git/GitHub, unit and integration tests, linting and formatting. VS Code is the preferred IDE. | Containers, CI/CD, infrastructure as code |
 | Security | Detailed security requirements are deferred to Phase 6. | Phase 6 defines the security requirements. |
 
 ## Financial data
 
-- **Initial.** Historical market data, benchmark and index data, and point-in-time history. Target 20 years of daily history where available and justified by provider coverage, data quality, licensing, and cost. Include coverage of major U.S. indices, including the Russell 2000, subject to those conditions. Refresh daily and on demand.
-- **Future.** Fundamentals, filings, macroeconomic data, brokerage data, security reference data, events, news and sentiment, and personal documents.
+- **Initial.** Historical market data, benchmark and index data, and point-in-time history. Target 20 years of daily history where available and justified by provider coverage, data quality, licensing, and cost. Target coverage of major U.S. indices, including the Russell 2000, subject to those conditions; exact historical commercial membership is not mandatory. Refresh daily and on demand.
+- **Initial core.** Historical security reference data, persistent identifiers, historical ticker mappings, listing/delisting records and essential corporate actions. Ownership-first dataset-specific licensed retention; Sharadar primary, EODHD on demand. Dynamic point-in-time configurable universe including small, mid and large caps; exact commercial index constituent coverage not mandatory.
+- **Initial portfolio / early execution.** Manual brokerage imports acceptable initially; prioritize read-only Schwab API integration and qualified execution after minimal accounting and research. Fidelity/Vanguard manual initially.
+- **Future.** Fundamentals, filings, macroeconomic data, expanded reference and event datasets, news and sentiment, and personal documents. Expanded datasets must not block initial release.
 
 ## Quantitative research and backtesting
 
 | Area | Initial | Future |
 | --- | --- | --- |
-| Strategy definition and execution | Support Python and configuration-based strategies, with both vectorized and event-driven backtesting. Support multiple securities, transaction costs, and slippage. | Multi-strategy backtests, short selling, margin and leverage |
-| Research and evaluation | Technical and custom indicators, statistical modeling, parameter optimization, walk-forward validation, experiment tracking and visualization | Machine learning |
+| Strategy definition and execution | Support project-owned Python/configuration strategies and qualified language-independent R-generated model parameters/signals/targets, hybrid vectorized and event-driven backtesting with replaceable engines, multiple securities, transaction costs and slippage. | Multi-strategy backtests, short selling, margin and leverage |
+| Research and evaluation | Technical and custom indicators, statistical modeling and optimization in Python or R, walk-forward validation, experiment tracking and visualization. Specific indicators, caching, models, libraries, tracking framework and engine selection driven by strategy R&D. | Machine learning |
 
 ## Portfolio accounting and analysis
 
@@ -56,6 +58,8 @@ The [Phase 1 goals and capabilities](GOALS_AND_CAPABILITIES.md) establish scope 
 
 ### Provisional benchmarks
 
+Targets remain provisional until representative workloads, hardware, measurement methodology and acceptance criteria are defined.
+
 | Operation | Provisional target |
 | --- | --- |
 | Dashboard load | Under 3 seconds |
@@ -72,7 +76,7 @@ The [Phase 1 goals and capabilities](GOALS_AND_CAPABILITIES.md) establish scope 
 | Area | Initial | Future |
 | --- | --- | --- |
 | Financial correctness | Financial calculation unit tests, reference datasets and expected results | Automated data integrity testing, cross-engine backtesting validation, external financial result validation, numerical precision standards |
-| Backup and restoration | Automated local backups, daily backups for irreplaceable data, database restoration utilities, backup restoration testing | Off-site or cloud backups, historical dataset versioning, database schema migrations, disaster recovery documentation |
+| Backup and restoration | Application-aware Restic encrypted local backups on independent physical storage, daily backups for irreplaceable data, event-sensitive financial backups at initial execution, restoration utilities/testing; Time Machine complementary | Off-site or cloud backups, historical dataset versioning, database schema migrations, disaster recovery documentation |
 | Failure handling and observability | Graceful degradation, data freshness and completeness indicators, structured error handling and logging, provider failure isolation, centralized error history, automated health checks, system health and data quality dashboards | Alternative data provider failover, automated service recovery, external monitoring and alerting |
 | Documentation and configuration | Architectural decision records, module-level technical documentation, configuration validation | Dependency version locking |
 
@@ -87,4 +91,14 @@ The [Phase 1 goals and capabilities](GOALS_AND_CAPABILITIES.md) establish scope 
 | Specialized historical data | Purchase depends on data quality and coverage. |
 | Total cost of ownership | Evaluate over three years. |
 
-Database engine, scheduler implementation, data providers, and cloud provider remain open for technical planning.
+Database engines and providers selected in Phase 5: DuckDB, Parquet, SQLite initially/PostgreSQL when justified; Sharadar primary, EODHD on demand; scheduler/orchestrator and cloud provider remain undecided. Detailed integration Stage 2. Aggregate operating costs and final capability/budget trade-offs Q5.9. See TECHNOLOGY_SELECTION.md.
+
+## Phase 5 checkpoint amendments (2026-12-11)
+
+Approved selections and rationale: TECHNOLOGY_SELECTION.md, Q5.1–4. These amend only the identified Phase 2 requirements.
+
+- Early sequence: data → quantitative research → minimal portfolio accounting → Schwab read-only → local simulation/shadow → limited strategy-integrated live execution with explicit approvals → research feedback → broader platform. Full portfolio, tax and agent modules not prerequisites. Lightweight simulation initial execution; comprehensive paper trading future. Scope and controls in Q5.2.5; market/limit day orders, whole shares, regular session, long-only, manual initiation, individual/enumerated batch exact expiring single-use approvals and reconciliation. No standing authority, blind replay, numerical risk limits or real trade testing approved.
+- Selected infrastructure: Mac Studio Max after Intel development; DuckDB, Parquet canonical datasets, selective DuckDB caching, SQLite transactions, PostgreSQL when justified, controlled local multiprocessing/workload isolation, Restic local backup. Physical design, compatibility and tests pending.
+- Research: hybrid Polars/pandas, NumPy/PyArrow/SciPy, conditional Numba; project-owned feature/metric definitions and backtest contracts; specific indicator inventory/cache, model families, optimization algorithms and specialized packages driven by strategy R&D. R first-class research and optimization; prioritize reuse of existing R code. Posit Public Package Manager date-pinned CRAN snapshots. Exact tracking framework deliberately deferred, not tracking requirements. Research environment version metadata and snapshot baselines initial; comprehensive dependency lifecycle management remains future. Qualified portable model parameters/signals/targets may support initial execution; direct production R invocation future. Python financial core independent of R. Macro data infrastructure remains future unless amended.
+- Exact monetary representation and deterministic accounting required; formal precision standards and comprehensive cross-engine validation future, detailed Stage 2 rounding/tolerances. Restore with execution disabled, invalidate old approvals, reconcile before explicit reactivation. No automatic financial replay.
+- Q5.5.1 orchestration remains unanswered. Existing ORCH requirements preserved. Q5.9 direct expenditure and separate economic TCO assessment; no procurement authorized.

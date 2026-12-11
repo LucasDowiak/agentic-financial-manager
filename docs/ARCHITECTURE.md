@@ -1,6 +1,6 @@
 # Financial Manager — Application and Agent Architecture
 
-Status: Phase 4 conceptual baseline, 2026-12-08. All eight questionnaires completed. Initial core, initial agent and initial execution refer to first release of the corresponding module, not first platform release. Future is subsequent enhancement; excluded is out of scope. Grouped requirement IDs below are proposed traceability identifiers, not separately approved implementation requirements. Diagrams and physical implementation examples are conceptual. Read with GOALS_AND_CAPABILITIES.md, REQUIREMENTS.md and DATA_ARCHITECTURE.md.
+Status: Phase 4 conceptual baseline (2026-12-08), updated with approved Phase 5 Questions 1–4 amendments (2026-12-11). All eight Phase 4 questionnaires completed. Initial core, initial agent and initial execution refer to first release of the corresponding module, not first platform release. Future is subsequent enhancement; excluded is out of scope. Grouped requirement IDs below are proposed traceability identifiers, not separately approved implementation requirements. Diagrams and physical implementation examples are conceptual. Read with GOALS_AND_CAPABILITIES.md, REQUIREMENTS.md and DATA_ARCHITECTURE.md.
 
 ## 1. Application architecture
 Approved: modular monolith; layered explicit financial domain boundaries; single codebase, multiple local execution processes; agent-independent core with future agent integration.
@@ -13,7 +13,7 @@ Approved: modular monolith; layered explicit financial domain boundaries; single
 | ARCH-004 | Single local codebase, separate background workers, independent scheduler/UI processes, configurable worker pool, headless execution | Remote workers, independently scalable services, distributed execution |
 | ARCH-005 | Programmatic Python interfaces, language-independent research exchange, consistent UI service interfaces, LLM-independent deterministic services | Agent access, dynamic plugin discovery, independent service extraction |
 
-Proposed logical domain inventory: financial data, quant research and experiment management (high priority); portfolio accounting, portfolio analytics, risk analytics (medium); screening and investment tax (low); market intelligence, scenarios, portfolio optimization, trade execution and agent (future). Shared services need not be separate servers. Physical packages and IPC deferred.
+Proposed logical domain inventory: financial data, quant research and experiment management (high priority); portfolio accounting, portfolio analytics, risk analytics (medium); screening and investment tax (low); early narrow trade execution after research/minimal accounting/Schwab read-only/local simulation/shadow; market intelligence, scenarios, comprehensive portfolio optimization and agent (future). Shared services need not be separate servers. Physical packages and IPC deferred.
 
 ```mermaid
 flowchart TD
@@ -35,10 +35,10 @@ Approved: shared calculation library with domain-specific services; deterministi
 | FIN-001 | Shared calculation library, domain business logic, LLM-independent computation, standardized conventions, explicit assumptions, reusable numerical/statistical algorithms, configurable random seeds, implementation versioning | |
 | FIN-002 | Typed Python interfaces, structured input validation/output schemas, standardized errors, calculation provenance, unit/integration tests, composable services | HTTP service interfaces, external financial APIs |
 | FIN-003 | Read-only query vs command separation, controlled mutations, transactional portfolio accounting, idempotency where applicable, rule validation, authoritative-change audit, transaction reconciliation | Comprehensive event sourcing, formal CQRS |
-| FIN-004 | Versioned strategy definitions, Python/config logic, reusable signals, configurable entry/exit/sizing, strategy risk parameters, shared backtesting/screening logic, adherence monitoring, configuration validation, strategy version/execution provenance | Shared live execution logic, agent-generated strategies, autonomous discovery |
-| FIN-005 | Python analytical services, independent R research, language-independent I/O, algorithm/model metadata, reproducible experiments, shared metric definitions, configurable methodology | Direct production R model invocation, automated cross-language validation |
+| FIN-004 | Versioned project-owned strategy definitions, Python/config logic, qualified portable model parameters/signals/targets, reusable signals, configurable entry/exit/sizing, strategy risk parameters, shared backtesting/screening logic, adherence monitoring, configuration validation, strategy/model/experiment/deployment/execution provenance. Shared live logic at initial execution | Agent-generated strategies, autonomous discovery |
+| FIN-005 | Python analytical services, first-class independent R research and optimization, reuse existing R code, language-independent I/O, qualified R-generated parameters/signals/targets for initial execution, algorithm/model metadata, reproducible experiments, shared metric definitions, configurable methodology | Direct production R model invocation, automated cross-language validation |
 
-Define financial conventions (price basis, corporate actions, annualization, cash flows, costs, tax lots) explicitly. Stochastic numerical algorithms are permitted with seed/environment metadata; not unconstrained LLM calculation. Basic financial correctness and reference tests initial; comprehensive numerical precision standards and cross-engine testing future. No backtest engine selected. R is supplemental research, not required production runtime.
+Define financial conventions (price basis, corporate actions, annualization, cash flows, costs, tax lots) explicitly. Stochastic numerical algorithms are permitted with seed/environment metadata; not unconstrained LLM calculation. Basic financial correctness and reference tests initial; comprehensive numerical precision standards and cross-engine testing future. Hybrid project-owned backtesting architecture approved; specific engine selection deferred to strategy R&D. R is first-class research and optimization, not required production financial runtime. Qualified portable R artifacts are allowed at initial execution.
 
 ```mermaid
 flowchart LR
@@ -90,7 +90,7 @@ Approved Q4/Q5 reconciliation: direct Python invocation through lightweight regi
 | TOOL-005 | Registered Python functions, approved Python and R scripts, configurable pipelines | Isolated agent-generated Python/R code | Unrestricted shell, production source modification |
 | TOOL-006 | Compact structured results, provenance, quality warnings, persistent artifact refs, targeted subsets, pagination/size limits, synchronous execution, async job submission/status/cancellation, persistent tool execution state, automatic continuation after job completion | Streaming results | |
 
-Tool availability depends on underlying modules. Approved R scripts are research jobs, not direct production R model invocation. Registry metadata should include service/function, schemas, permissions, side effects, sensitivity, versions, dependencies, execution mode, limits/retry/idempotency and approvals. External content is evidence, not instructions or authority. Generated tools cannot bypass approved registration or isolation. Keep large local datasets out of model context; use artifact refs.
+Tool availability depends on underlying modules. Approved R scripts are independently registered research jobs; qualified outputs can support initial execution, not direct production R model invocation. Registry metadata should include service/function, schemas, permissions, side effects, sensitivity, versions, dependencies, execution mode, limits/retry/idempotency and approvals. External content is evidence, not instructions or authority. Generated tools cannot bypass approved registration or isolation. Keep large local datasets out of model context; use artifact refs.
 
 ```mermaid
 flowchart LR
@@ -211,10 +211,38 @@ flowchart TD
 
 ## 9. Cross-phase constraints and open decisions
 - Single user; US equities/ETFs/cash initially; daily swing/position/long-term; individual taxable brokerage; no intraday. User-defined strategies initially; manually initiated automated screening first; independent agent screening later. No unapproved financial transactions.
-- Local-first, provider-independent, Python/SQL and supplemental R; 20-year data target conditional on coverage/quality/cost/licensing; DuckDB/Parquet/SQLite preferred candidates, not selected. Retain licensed history, protected records and research metadata/selective snapshots.
+- Local-first, provider-independent, Python/SQL and first-class R research; 20-year data target conditional on coverage/quality/cost/licensing; DuckDB/Parquet/SQLite selected, PostgreSQL when justified. Retain licensed history, protected records and research metadata/selective snapshots.
 - $50–100 initial monthly operating budget, $2–5k hardware, 3-year TCO, later cost case-by-case.
 - Initial agent regression tests distinct from future performance regression monitoring and multi-agent comparison; initial independent verification not independent agent critique.
 - Phase 5: data/brokerage providers and rights, hardware/storage, backtesting/statistical libraries, scheduler/workflow/job infrastructure, UI, LLM/agent framework, MCP, retrieval/embeddings, cost/build-vs-buy. No vendor purchase authorized.
 - Phase 6: detailed authentication/security, credential isolation, data disclosure/retention, authorization/adversarial tests, evaluation scenarios/thresholds, emergency controls, financial correctness.
 - Stage 2: physical schemas, module/package boundaries, typed contracts, IPC, job state and concurrency, atomic publication/recovery, approval schemas and transaction reconciliation, configuration formats, deployment and benchmarks.
 - Future: exact multi-agent coordination/delegation protocol and adoption thresholds, plugin lifecycle, external agent interfaces, local inference and generated-code isolation. Do not build prematurely.
+
+## 10. Phase 5 checkpoint amendments (2026-12-11)
+
+Approved Q5.1–4 are recorded in TECHNOLOGY_SELECTION.md; these refinements supersede only identified earlier requirements. Existing agent, tool, memory, orchestration and authority requirements remain intact.
+
+- DEC-003 (priority clarification)/FIN-004: early narrow deterministic Schwab execution after research, minimal accounting, read-only connection, local simulation/shadow. No agent or full portfolio/tax dependency. Strategy-integrated manual initiation, qualified long-only whole-share day market/limit orders in regular session, exact individual or enumerated batch approval with expiry, revocation, single use and final validation. No blind replay; reconcile uncertain broker state. Lightweight simulation initial execution, comprehensive paper trading future. Schwab-py behind provider-independent adapter; manual Fidelity/Vanguard initially. Agent brokerage tools remain future, independent of early deterministic execution.
+- ARCH-002/004/FIN-003: Mac Studio Max after Intel development; DuckDB/Parquet and SQLite initially, PostgreSQL when justified; bounded local multiprocessing, workload priority, protected financial capacity, controlled writes and consistent dataset revision references. Exact resource controls and physical schemas Stage 2; financial monetary records exact decimal/fixed-point. Restic application-aware local backup and verified financial recovery; restore with live submissions disabled and old approvals invalidated, reconcile broker before explicit resumption. Time Machine complementary.
+- FIN-001/004/005: shared versioned feature and metric definitions, hybrid native/adopted research computation and replaceable backtesting engines. R first-class research and optimization, registered independent workflows, existing R code prioritized, Posit snapshots. Qualified portable parameters/signals/targets permitted at initial execution, Python authoritative sizing/risk/order/authorization/reconciliation. Direct production invocation of R remains future; missing/stale/invalid R artifacts block affected proposals only. Model qualification, deployment approval and exact financial transaction authorization are separate. Preserve experiment/model/strategy/deployment/signal/order/fill lineage. Recalibration manual initially. No universal requirement to port research to Python. Specific models, indicators, cache, library selection and tracking implementation determined in strategy R&D.
+- ORCH-001–006 unchanged. Q5.5.1 framework not selected; Prefect is only a proposed candidate. Local scheduler, persistent jobs, workflow recovery and monitoring design remain open. Framework never owns authoritative financial records or authorizes transactions.
+
+```mermaid
+flowchart TD
+  D[Licensed canonical datasets: Parquet and DuckDB] --> R[Python and independent R research]
+  R --> Q[Qualified model and strategy evidence]
+  Q --> P[Native Python or portable parameters/signals/targets]
+  P --> V[Deterministic Python financial validation]
+  V --> S[Local simulation and shadow]
+  V --> A[Exact independent human authorization]
+  A --> B[Schwab adapter and reconciliation]
+  S --> F[Research feedback]
+  B --> F
+  F --> R
+  B --> L[Authoritative SQLite financial records]
+  L --> BK[Application-consistent Restic backup]
+  D --> BK
+```
+
+Conceptual only; no physical implementation milestone approved.

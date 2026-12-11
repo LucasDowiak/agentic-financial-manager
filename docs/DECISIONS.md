@@ -1,5 +1,5 @@
 # Architectural decision register
-2026-12-08, through Phase 4. Approved decisions summarized here; domain specifications contain full scope. Proposed implementation details and grouped IDs are not additional commitments. Preserve superseded rationale when amended.
+2026-12-11, through Phase 5 Question 4. Earlier decisions retained as historical rationale; explicit amendments below take precedence. Approved decisions summarized here; domain specifications contain full scope. Proposed implementation details and grouped IDs are not additional commitments. Preserve superseded rationale when amended.
 
 | ID | Phase | Decision | Rationale / constraints |
 |---|---|---|---|
@@ -31,4 +31,44 @@
 | DEC-026 | 4 Q8 | Single agent specialized profiles, explicit extensions, shared knowledge | Specialization without multiple runtimes |
 | DEC-027 | 4 Q8 | Future hierarchical direction conditional on demonstrated benefits | Coordination deferred, no decentralized autonomous coordination, inherited restrictions/budgets |
 
-Deferred: DATA_ARCHITECTURE.md §9 and ARCHITECTURE.md §9. Phase 5 technology, Phase 6 security/evaluation, Phase 7 roadmap, Stage 2 detailed implementation. No technology or purchase approved here.
+Deferred: see DATA_ARCHITECTURE.md §9, ARCHITECTURE.md §9, and TECHNOLOGY_SELECTION.md for current selections, conditional candidates and open work. Phase 5 Q5–9, Phase 6 security/evaluation, Phase 7 roadmap, Stage 2 detailed implementation. No purchase or implementation milestone authorized.
+
+## Phase 5 checkpoint decisions (2026-12-11)
+
+Earlier DEC-001–027 retained for history. Q identifiers stable for traceability. Full rationale, conditional choices and open qualification in TECHNOLOGY_SELECTION.md; provisional scoring in TECHNOLOGY_EVALUATIONS.md.
+
+| ID | Approved decision / amendment |
+|---|---|
+| REC-001 | Phases 1–4 complete; remove outdated provisional sync language. |
+| REC-002 | Historical reference and essential corporate actions initial; expanded reference/events must not block initial. |
+| REC-003 | Manual brokerage initially; API synchronization fast follow by feasibility. Later Q5.2.2 specifies early Schwab execution sequence. |
+| REC-004 | Database engines, schedulers and providers selected in Phase 5; physical integration Stage 2. |
+| REC-005 | Performance targets provisional pending benchmark methodology. |
+| REC-006 | Assess aggregate operating expenses and finalize capability/budget trade-offs Q5.9. |
+| Q5.EVAL | Approved eight criteria/weights and raw/unweighted/weighted reporting. Amendment: weighted three-year direct financial expenditure only; separate opportunity cost. Unknown mandatory gates not passed. |
+| Q5.1.1 | Ownership-first hybrid acquisition, continued licensed personal retention preferred (DEC-008). |
+| Q5.1.2 | Dynamic configurable cap/rank/index universe, small/mid/large; exact index coverage not mandatory (DEC-009). |
+| Q5.1.3 | Sharadar primary, EODHD on demand; qualification pending. |
+| Q5.1.4 | Reduced sufficient canonical storage and selective materialization (DEC-010/012). |
+| Q5.1.5 | Targeted initial provider qualification and progressive module validation. |
+| Q5.2.1 | Hybrid brokerage, Schwab focus, manual Fidelity/Vanguard. |
+| Q5.2.2 | Early narrow research-to-execution sequence; amends the earlier future execution sequencing in the Phase 4 architecture and handoff; supplements DEC-003 priorities. |
+| Q5.2.3 | schwab-py adapter, conditional qualification. |
+| Q5.2.4 | Lightweight local simulator initially; comprehensive paper trading future. |
+| Q5.2.5 | Strategy-integrated manual-initiation execution, exact individual/batch approvals; preserves DEC-024/025. |
+| Q5.3.1 | Mac Studio Max after transitional Intel development. |
+| Q5.3.2 | DuckDB analytical engine. |
+| Q5.3.3 | SQLite initially, PostgreSQL when justified. |
+| Q5.3.4 | Parquet authoritative + selective DuckDB persistence (finalizes DEC-011 direction). |
+| Q5.3.5 | Controlled local multiprocessing, workload isolation and resource budgets (DEC-020). |
+| Q5.3.6 | Restic application-aware local backup; Time Machine complementary. |
+| Q5.4.1 | Python-primary with registered R workflows (DEC-004). |
+| Q5.4.2 | Hybrid Polars/pandas, NumPy/PyArrow/SciPy. |
+| Q5.4.3 | Hybrid indicators/project-owned registry; prioritize/cache during strategy R&D. |
+| Q5.4.4 | Project-owned hybrid backtesting and replaceable engines; engine adoption deferred to strategy needs (DEC-006). |
+| Q5.4.5 | Hybrid statistical/optimization; R first-class and preferred where appropriate, reuse existing code; package list non-exhaustive. |
+| Q5.4.6 | Deliberately defer experiment tracking framework; Posit Public Package Manager snapshots selected. |
+| Q5.4.7 | Hybrid analytics and project-owned metric definitions (DEC-015). |
+| Q5.4.8 | Language-independent strategy integration; qualified R artifacts allowed initially, direct R invocation future; amends FIN-004/005. |
+
+Q5.5.1 not approved. Prefect recommendation is a proposal. No subsequent question resolved. No purchases, implementation or financial transactions authorized.

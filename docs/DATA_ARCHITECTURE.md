@@ -1,6 +1,6 @@
 # Financial Manager — Data Architecture
 
-Status: Phase 3 conceptual baseline, 2026-12-04. Companion to REQUIREMENTS.md and GOALS_AND_CAPABILITIES.md. Initial means the first release of the relevant module, not necessarily release 1. Future items are not MVP obligations. Preferred technologies and proposed implementation details remain subject to Phase 5 and Codex technical planning.
+Status: Phase 3 conceptual baseline, 2026-12-04. Companion to REQUIREMENTS.md and GOALS_AND_CAPABILITIES.md. Initial means the first release of the relevant module, not necessarily release 1. Future items are not MVP obligations. Phase 5 approved technology choices are recorded in TECHNOLOGY_SELECTION.md; physical design and qualification remain for Codex technical planning.
 
 ## 1. Acquisition
 
@@ -13,11 +13,11 @@ Status: Phase 3 conceptual baseline, 2026-12-04. Companion to REQUIREMENTS.md an
 
 | Area | Initial | Future |
 |---|---|---|
-| Indices | S&P 500, Russell 1000, Russell 2000, Russell 3000 | S&P MidCap 400, S&P SmallCap 600, Nasdaq-100, Dow Jones Industrial Average, sector indices |
+| Indices | S&P 500, Russell 1000, Russell 2000, Russell 3000 as reference coverage targets, subject to data qualification; exact historical commercial membership is not mandatory | S&P MidCap 400, S&P SmallCap 600, Nasdaq-100, Dow Jones Industrial Average, sector indices |
 | Universe operations | Static and dynamic point-in-time universes, unions, intersections, exclusions, manual watchlists, independent ETF universes | Portfolio-based, rule-based and fundamental-based universes |
 | Security lifecycle | Historical membership, delisted histories, persistent identifiers, historical ticker mappings, IPO/listing dates, dividends, splits, mergers and acquisitions | Trading suspension records |
 
-Dynamic point-in-time membership is the default for index-based historical research. Coverage is conditional on provider quality and cost; never silently substitute current constituents. Separate research universes, benchmarks and holdings; deduplicate overlapping indices. Preserve terminal outcomes for delisted securities where supported and disclose gaps or survivorship limitations. Proposed fallback: shorten the supported historical interval rather than claim biased data are point-in-time complete.
+Dynamic point-in-time universes are the default for historical research. Support configurable absolute market capitalization, relative ranks/percentiles and historical index membership where available; small, mid and large caps in scope. Exact commercial index constituent coverage is not mandatory; actual eligibility rules are strategy driven. Coverage is conditional on provider quality and cost; never silently substitute current constituents. Separate research universes, benchmarks and holdings; deduplicate overlapping indices. Preserve terminal outcomes for delisted securities where supported and disclose gaps or survivorship limitations. Proposed fallback: shorten the supported historical interval rather than claim biased data are point-in-time complete.
 
 ## 3. Logical model and schemas
 
@@ -33,7 +33,7 @@ Proposed conventions: exchange-local trading session dates, UTC timestamps, expl
 
 ## 4. Storage architecture
 
-Hybrid analytical and transactional storage. Preferred initial candidates: DuckDB for analytical queries, Parquet for columnar datasets, SQLite for transactional state. Final selection requires compatibility and workload benchmarks. Physical partitioning deferred until storage engine selection.
+Approved hybrid analytical and transactional storage: DuckDB for analytical queries, Parquet for authoritative columnar datasets, selective reconstructible DuckDB materializations, SQLite for transactional state; PostgreSQL when justified. Qualification and workload benchmarks pending. Physical partitioning deferred to Stage 2.
 
 | Area | Initial | Future |
 |---|---|---|
@@ -41,7 +41,7 @@ Hybrid analytical and transactional storage. Preferred initial candidates: DuckD
 | Optimization | Reduced canonical datasets, on-demand price representations, selective caching, invalidation/refresh, compression, configurable partitioning | Automated storage optimization, storage tiering |
 | Access | Bulk historical retrieval, date/security queries, batch writes, portfolio transactional integrity, concurrent reads, controlled concurrent writes, portable exports | Automatic local-to-cloud synchronization |
 
-Proposed boundaries: analytical observations and materialized features in Parquet/DuckDB; application metadata, job state, experiment registry, and portfolio accounting in SQLite. Use a controlled writer/publication interface and consistent read views; cross-store publication, atomicity and crash recovery must be designed explicitly, because SQLite transactions do not cover Parquet writes. Avoid duplicated authoritative datasets; benchmark partitioning and concurrency before committing.
+Approved boundaries: canonical analytical observations in Parquet; selective materialized features in Parquet or reconstructible DuckDB caches; application metadata and portfolio accounting in SQLite. Workflow/job and experiment tracking framework/storage details remain open; avoid duplicate authoritative state. Use a controlled writer/publication interface and consistent read views; cross-store publication, atomicity and crash recovery must be designed explicitly, because SQLite transactions do not cover Parquet writes. Avoid duplicated authoritative datasets; benchmark partitioning and concurrency before committing.
 
 ## 5. Ingestion
 
@@ -58,7 +58,7 @@ Logical flow: adapter → extraction → staging → normalization → validatio
 
 ## 6. Transformations and feature engineering
 
-Hybrid SQL and Python execution; hybrid Python/configuration feature definitions; lightweight feature registry with selective cache; dependency-aware incremental computation with full recomputation fallback. R is an initial supported supplemental statistical research language, not a required core production runtime.
+Hybrid SQL and Python execution; hybrid Python/configuration feature definitions; lightweight feature registry with selective cache; dependency-aware incremental computation with full recomputation fallback. R is a first-class initial statistical research and optimization language, not a required core production runtime. Reuse existing R time-series and macro-econometric research; macroeconomic data infrastructure remains future unless explicitly amended.
 
 | Area | Initial | Future |
 |---|---|---|
@@ -69,7 +69,7 @@ Hybrid SQL and Python execution; hybrid Python/configuration feature definitions
 
 Feature metadata includes inputs, parameters, implementation version, price basis, warm-up, output schema, availability and cache policy. Cache identities include relevant input fingerprints and universe. Invalidate affected dependencies following corrections; recompute full suffix or dataset where incremental updates are unsafe. Enforce historical availability and execution timing, including cross-sectional eligibility and training-only fitting. Maintain a single authoritative production implementation per calculation unless justified.
 
-Python/R interoperability: shared portable Parquet datasets and controlled DuckDB access; proposed standalone R scripts and VS Code research workflows. Record research environment versions; exchange predictions/results through portable schemas. Direct language bindings and R production services are optional future capabilities. Libraries and runtime compatibility remain for Phase 5.
+Python/R interoperability: shared portable Parquet datasets, Arrow-compatible interfaces and controlled DuckDB access; registered independent R scripts and VS Code research workflows. Date-pinned Posit Public Package Manager CRAN snapshots plus runtime/package metadata. Qualified portable R-generated parameters, signals and targets may feed initial execution through independent Python validation. Direct production invocation remains future. Specific libraries, binary compatibility and strategy-specific artifacts require qualification.
 
 ## 7. Quality and validation
 
@@ -101,11 +101,19 @@ Proposed lifecycle classes: authoritative canonical data; irreplaceable user rec
 
 | Decision | Resolution |
 |---|---|
-| Data vendors, actual point-in-time coverage, licensing and pricing | Phase 5 |
+| Sharadar primary/EODHD on demand selected; actual point-in-time coverage, licensing and pricing | Provider qualification / Q5.9 |
 | Canonical price basis and reconstruction capabilities | Provider evaluation |
-| Python/R libraries, hardware compatibility and database benchmarks | Phase 5 / Stage 2 |
+| Foundational libraries/hardware selected; specialized libraries, compatibility and database benchmarks | Strategy R&D / Stage 2 |
 | Physical schemas, partitioning, concurrency and cross-store publication/recovery | Stage 2 |
 | Quality thresholds and historical refresh intervals | Provider evaluation / Stage 2 |
 | Retention periods, archival and backup implementation | Provider/storage evaluation / Stage 2 |
 
-No vendor, paid subscription, hardware purchase, or physical database design is approved by this specification. Proposed implementation details are distinguished from selected requirements above. Security, detailed testing and agent authorization will be addressed in subsequent phases.
+Phase 5 provider and storage selections are approved in TECHNOLOGY_SELECTION.md; no paid subscription, hardware purchase, or physical database design is authorized. Proposed implementation details are distinguished from selected requirements above. Security, detailed testing and agent authorization will be addressed in subsequent phases.
+
+## 10. Phase 5 checkpoint amendments (2026-12-11)
+
+Approved Q5.1 and Q5.3: ownership-first hybrid dataset-specific acquisition; prioritize long-term licensed personal retention after cancellation, specialist subscriptions allowed if justified; Sharadar primary, EODHD on demand. Historical security reference and essential corporate actions initial, expanded reference/events must not block initial. Dynamic configurable point-in-time cap/rank/membership universes, all cap sizes; exact index membership coverage not mandatory. Targeted provider qualification and progressive module validation; comprehensive automated cross-provider reconciliation future. Validate prices/corporate actions, terminal delisting outcomes, benchmark semantics, coverage, corrections, retention and portability before use.
+
+Parquet authoritative, DuckDB analytical queries and selective reconstructible materializations, SQLite transactional; PostgreSQL when justified. Controlled publication and consistent dataset revision references, protect active readers and protected snapshots; external files not covered by SQLite transactions. Exact protocol and schema deferred. Restic encrypted independent physical local backups, application-consistent SQLite and dataset snapshots; Time Machine complementary, cloud/offsite future. Retention periods and RPO/RTO deferred.
+
+Q5.4: hybrid Polars/pandas/NumPy/PyArrow/SciPy, project-owned feature/metric definitions. Indicator priority and cache policies driven by strategy R&D, qualified TA-Lib conditional. R first-class research/optimization, Posit snapshot package management, portable qualified outputs for initial execution; tracking framework deferred. See TECHNOLOGY_SELECTION.md; no new vendor purchase or data transfer authorized. All other Phase 3 requirements retained.
