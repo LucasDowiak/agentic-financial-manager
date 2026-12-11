@@ -1,6 +1,6 @@
 # Financial Manager — Goals and Capabilities
 
-*Stage 1 · Conceptual planning · Phase 1 answers, amended through Phase 5 Question 4 (2026-12-11)*
+*Stage 1 · Conceptual planning · Phase 1 answers, amended through Phase 5 completion (2026-12-11)*
 
 ## Purpose and measures of success
 
@@ -47,3 +47,7 @@ The desired interaction channels include dashboards, conversational interfaces, 
 ## Phase 5 checkpoint amendment (2026-12-11)
 
 Early limited programmatic trading and research feedback are approved (Q5.2.2/5); no agent prerequisite and no unapproved trades. Manual brokerage interactions acceptable initially; Schwab prioritized for synchronization and execution; Fidelity/Vanguard manual imports initially. Lightweight local simulation is initial execution, comprehensive paper trading future. US small, mid and large equities are all in scope. R is first-class for research and optimization, with reuse of existing econometric code; qualified R-generated artifacts may support execution. See TECHNOLOGY_SELECTION.md for details. Other Phase 1 scope and priorities preserved.
+
+## Deterministic-first sequencing amendment (2026-12-11)
+
+Complete and validate the deterministic platform before detailed LLM/agent planning resumes. Early narrow execution sequencing and human authorization remain unchanged; monitoring/security/recovery are developed progressively. Remaining deterministic modules are completed before the agent phase. Preserve eventual agent goals and prior conceptual requirements, but no LLM or agent dependency in the deterministic platform. See PHASE5_COMPLETION.md and DEC-028.

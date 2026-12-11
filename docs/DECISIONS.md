@@ -1,5 +1,5 @@
 # Architectural decision register
-2026-12-11, through Phase 5 Question 4. Earlier decisions retained as historical rationale; explicit amendments below take precedence. Approved decisions summarized here; domain specifications contain full scope. Proposed implementation details and grouped IDs are not additional commitments. Preserve superseded rationale when amended.
+2026-12-11, through Phase 5 completion (deterministic scope). Earlier decisions retained as historical rationale; explicit amendments below take precedence. Approved decisions summarized here; domain specifications contain full scope. Proposed implementation details and grouped IDs are not additional commitments. Preserve superseded rationale when amended.
 
 | ID | Phase | Decision | Rationale / constraints |
 |---|---|---|---|
@@ -31,7 +31,7 @@
 | DEC-026 | 4 Q8 | Single agent specialized profiles, explicit extensions, shared knowledge | Specialization without multiple runtimes |
 | DEC-027 | 4 Q8 | Future hierarchical direction conditional on demonstrated benefits | Coordination deferred, no decentralized autonomous coordination, inherited restrictions/budgets |
 
-Deferred: see DATA_ARCHITECTURE.md §9, ARCHITECTURE.md §9, and TECHNOLOGY_SELECTION.md for current selections, conditional candidates and open work. Phase 5 Q5–9, Phase 6 security/evaluation, Phase 7 roadmap, Stage 2 detailed implementation. No purchase or implementation milestone authorized.
+Deferred: see DATA_ARCHITECTURE.md §9, ARCHITECTURE.md §9, and TECHNOLOGY_SELECTION.md for current selections, conditional candidates and open work. Phase 5 complete for deterministic scope; agent planning deferred. Phase 6 deterministic security/evaluation, Phase 7 deterministic roadmap, Stage 2 detailed technical planning. No purchase or implementation milestone authorized.
 
 ## Phase 5 checkpoint decisions (2026-12-11)
 
@@ -71,4 +71,25 @@ Earlier DEC-001–027 retained for history. Q identifiers stable for traceabilit
 | Q5.4.7 | Hybrid analytics and project-owned metric definitions (DEC-015). |
 | Q5.4.8 | Language-independent strategy integration; qualified R artifacts allowed initially, direct R invocation future; amends FIN-004/005. |
 
-Q5.5.1 not approved. Prefect recommendation is a proposal. No subsequent question resolved. No purchases, implementation or financial transactions authorized.
+Earlier checkpoint ended before Q5.5.1; superseded by the completion decisions below. No purchases, implementation or financial transactions authorized.
+
+## Phase 5 completion decisions (2026-12-11)
+
+| ID | Approved decision / amendment |
+|---|---|
+| Q5.5.1 | B: Self-hosted Prefect with project-owned interfaces; operational state independent of financial authority (DEC-020, ORCH-001–006). |
+| Q5.5.2 | B: Prefect scheduling and shared project-owned financial calendar; exchange_calendars preferred conditional candidate; calendar-aware missed/overlap policies. |
+| Q5.5.3 | B: Hybrid Prefect execution plus project-owned job identity, resource admission, priorities and protected capacity. |
+| Q5.5.4 | B: Prefect recovery plus project-owned durable checkpoints, domain eligibility and reconciliation-first protected recovery. |
+| Q5.5.5 | B: Prefect technical monitoring and project-owned integrated operational dashboard/control interfaces. |
+| Q5.6.1 | A: Streamlit local multipage dashboard; independent services, transient UI state, Prefect background work. |
+| Q5.6.2 | B: Typed Python API, Typer, selective Pydantic; HTTP API remains future, FastAPI candidate. |
+| Q5.6.3 | B: Pydantic Settings, versioned YAML/JSON, credential abstraction; Keychain/keyring preferred subject to security qualification; protected policy records. |
+| Q5.6.4 | D: Hybrid visualization, Plotly primary; native Python/R research and project-owned chart conventions. |
+| Q5.6.5 | C: Native exports; Quarto preferred future standardized report candidate; XLSX and static Plotly export conditional. |
+| Q5.6.6 | B: Python logging + structlog, JSON Lines, lightweight local resource/health/error monitoring; financial audit independent. |
+| Q5.7.1 | D: Provider-neutral evaluation-driven future selection, OpenAI qualification baseline; no actual model/provider procurement. |
+| DEC-028 | Explicit deterministic-first sequencing amendment: defer Q5.7.2 onward, Q5.8 and all agent-specific Phase 6 planning until deterministic platform developed and validated. Retain conceptual agent requirements (DEC-016–019, 021–023, 026–027) for future module. Q5.7.2 hybrid SDK proposal unapproved. No agent dependency in deterministic milestones. Financial security, authorization and testing not deferred. |
+| Q5.9 | A: Approve consolidated deterministic technology stack and provisional direct TCO; defer detailed engineering estimates. See PHASE5_COMPLETION.md for two capital scenarios, assumptions and qualification. No procurement authorization. |
+
+Phase 5 complete under revised scope. Phase 6 deterministic security/testing/evaluation next; Phase 7 deterministic roadmap; Stage 2 technical planning then Stage 3 incremental implementation. All other approved requirements and earlier rationale retained. DEC-028 is a newly assigned traceability ID for the explicit user decision, not a new substantive requirement. No implementation, subscription, purchase or live financial action authorized.

@@ -101,14 +101,14 @@ Proposed lifecycle classes: authoritative canonical data; irreplaceable user rec
 
 | Decision | Resolution |
 |---|---|
-| Sharadar primary/EODHD on demand selected; actual point-in-time coverage, licensing and pricing | Provider qualification / Q5.9 |
+| Sharadar primary/EODHD on demand selected; actual point-in-time coverage, licensing and pricing | Provider qualification; Q5.9 provisional budget approved |
 | Canonical price basis and reconstruction capabilities | Provider evaluation |
 | Foundational libraries/hardware selected; specialized libraries, compatibility and database benchmarks | Strategy R&D / Stage 2 |
 | Physical schemas, partitioning, concurrency and cross-store publication/recovery | Stage 2 |
 | Quality thresholds and historical refresh intervals | Provider evaluation / Stage 2 |
 | Retention periods, archival and backup implementation | Provider/storage evaluation / Stage 2 |
 
-Phase 5 provider and storage selections are approved in TECHNOLOGY_SELECTION.md; no paid subscription, hardware purchase, or physical database design is authorized. Proposed implementation details are distinguished from selected requirements above. Security, detailed testing and agent authorization will be addressed in subsequent phases.
+Phase 5 provider and storage selections are approved in TECHNOLOGY_SELECTION.md; no paid subscription, hardware purchase, or physical database design is authorized. Proposed implementation details are distinguished from selected requirements above. Deterministic security and testing will be addressed in Phase 6; agent-specific authorization design deferred until deterministic development and validation.
 
 ## 10. Phase 5 checkpoint amendments (2026-12-11)
 
@@ -117,3 +117,7 @@ Approved Q5.1 and Q5.3: ownership-first hybrid dataset-specific acquisition; pri
 DuckDB and Parquet canonical for analytical datasets, DuckDB for analytical queries, SQLite transactional; PostgreSQL when justified. Controlled publication and consistent dataset revision references, protect active readers and protected snapshots; DuckDB and Parquet writes remain outside SQLite transactions. Exact protocol and schema deferred. Restic encrypted independent physical local backups, application-consistent SQLite, DuckDB and Parquet snapshots; Time Machine complementary, cloud/offsite future. Retention periods and RPO/RTO deferred.
 
 Q5.4: hybrid Polars/pandas/NumPy/PyArrow/SciPy, project-owned feature/metric definitions. Indicator prioritization, the specific indicator inventory, and caching are deferred to strategy R&D. TA-Lib remains conditional on qualification. R first-class research/optimization, Posit snapshot package management, portable qualified outputs for initial execution; tracking framework deferred. See TECHNOLOGY_SELECTION.md; no new vendor purchase or data transfer authorized. All other Phase 3 requirements retained.
+
+## 11. Phase 5 completion integration (2026-12-11)
+
+Shared project-owned financial calendar (Q5.5.2), Prefect orchestration with controlled publication, durable domain checkpoints and recovery (Q5.5.1–4), project-owned data-quality monitoring (Q5.5.5), portable resolved configuration and native export contracts (Q5.6.3/5), structured logs and independent audit (Q5.6.6) integrate with this data architecture. Domain services retain authority; Prefect run success is not evidence of data acceptance. Publication and checkpoints require verified committed revisions, preserve prior valid revisions, and respect licensed retention. Export metadata preserves financial semantics and licensing. No data storage/schema change or new dataset acquisition authorized. See TECHNOLOGY_SELECTION.md and PHASE5_COMPLETION.md.

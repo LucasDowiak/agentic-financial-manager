@@ -1,6 +1,6 @@
 # Financial Manager — Requirements
 
-*Stage 1 · Conceptual planning · Phase 2 answers, amended through Phase 5 Question 4 (2026-12-11)*
+*Stage 1 · Conceptual planning · Phase 2 answers, amended through Phase 5 completion (2026-12-11)*
 
 The [Phase 1 goals and capabilities](GOALS_AND_CAPABILITIES.md) establish scope and MVP priority. **Initial** means the first release of the corresponding application module, not necessarily the first platform release. **Future** denotes subsequent capabilities.
 
@@ -91,7 +91,7 @@ Targets remain provisional until representative workloads, hardware, measurement
 | Specialized historical data | Purchase depends on data quality and coverage. |
 | Total cost of ownership | Evaluate over three years. |
 
-Database engines and providers selected in Phase 5: DuckDB, Parquet, SQLite initially/PostgreSQL when justified; Sharadar primary, EODHD on demand; scheduler/orchestrator and cloud provider remain undecided. Detailed integration Stage 2. Aggregate operating costs and final capability/budget trade-offs Q5.9. See TECHNOLOGY_SELECTION.md.
+Database engines and providers selected in Phase 5: DuckDB, Parquet, SQLite initially/PostgreSQL when justified; Sharadar primary, EODHD on demand; self-hosted Prefect selected; cloud provider remains undecided. Detailed integration Stage 2. Q5.9 consolidated stack and provisional direct TCO approved; detailed engineering estimates deferred. See TECHNOLOGY_SELECTION.md.
 
 ## Phase 5 checkpoint amendments (2026-12-11)
 
@@ -101,4 +101,9 @@ Approved selections and rationale: TECHNOLOGY_SELECTION.md, Q5.1–4. These amen
 - Selected infrastructure: Mac Studio Max after Intel development; DuckDB and Parquet canonical analytical datasets, SQLite transactions, PostgreSQL when justified, controlled local multiprocessing/workload isolation, Restic local backup. Physical design, compatibility and tests pending.
 - Research: hybrid Polars/pandas, NumPy/PyArrow/SciPy, conditional Numba; project-owned feature/metric definitions and backtest contracts; indicator prioritization, the specific indicator inventory, caching, model families, optimization algorithms, and specialized packages deferred to strategy R&D. R first-class research and optimization; prioritize reuse of existing R code. Posit Public Package Manager date-pinned CRAN snapshots. Exact tracking framework deliberately deferred, not tracking requirements. Research environment version metadata and snapshot baselines initial; comprehensive dependency lifecycle management remains future. Qualified portable model parameters/signals/targets may support initial execution; direct production R invocation future. Python financial core independent of R. Macro data infrastructure remains future unless amended.
 - Exact monetary representation and deterministic accounting required; formal precision standards and comprehensive cross-engine validation future, detailed Stage 2 rounding/tolerances. Restore with execution disabled, invalidate old approvals, reconcile before explicit reactivation. No automatic financial replay.
-- Q5.5.1 orchestration remains unanswered. Existing ORCH requirements preserved. Q5.9 direct expenditure and separate economic TCO assessment; no procurement authorized.
+- Q5.5.1–5 approved: self-hosted Prefect, shared financial calendar, project-owned job/resource/recovery contracts and integrated monitoring; existing ORCH requirements preserved. Q5.9 direct expenditure approved provisionally; detailed economic estimate deferred; no procurement authorized.
+
+## Phase 5 completion amendments (2026-12-11)
+
+- Q5.6: Streamlit, Typer, typed Python API, selective Pydantic, Pydantic Settings with YAML/JSON and credential abstraction, Plotly primary and native research graphics, native data exports and future Quarto, standard logging/structlog with lightweight monitoring. Exact versions/physical design conditional; no mandatory HTTP API or external observability stack. See TECHNOLOGY_SELECTION.md for approved technology boundaries.
+- All detailed LLM/agent planning and agent-specific Phase 6 evaluation deferred until deterministic platform developed and validated (DEC-028). Existing conceptual agent requirements retained for later module; deterministic financial security, authorization, data integrity, recovery and testing remain in scope. Initial means first release of relevant module. No new future deterministic enhancements promoted to initial scope by this amendment.
