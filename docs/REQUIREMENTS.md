@@ -8,7 +8,7 @@ The [Phase 1 goals and capabilities](GOALS_AND_CAPABILITIES.md) establish scope 
 
 | Area | Initial | Future or open |
 | --- | --- | --- |
-| Deployment | Local access on macOS. Begin development on existing Intel Macs for weeks/months; target dedicated Mac Studio Max (exact configuration deferred). | Hybrid local and cloud deployment. Cloud provider undecided. |
+| Deployment | Local access on macOS. Begin development on existing Intel Macs; target dedicated Mac Studio Max (exact configuration deferred). Acquisition independent; plan migration after purchase. | Hybrid local and cloud deployment. Cloud provider undecided. |
 | Languages and structure | Python as the primary application language, SQL as the primary query language, R as a first-class statistical research and optimization language, type hints, modular Python packages | JavaScript/TypeScript, Jupyter, direct production invocation of R models |
 | Development workflow | Git/GitHub, unit and integration tests, linting and formatting. VS Code is the preferred IDE. | Containers, CI/CD, infrastructure as code |
 | Security | Application-enforced capability boundaries, baseline security, hybrid authentication, managed credentials and uniform protection; see EVALUATION.md. | Risk-based threat modeling when agent workflow design resumes; classification-based protection later. |
@@ -48,7 +48,7 @@ The [Phase 1 goals and capabilities](GOALS_AND_CAPABILITIES.md) establish scope 
 | Area | Initial | Future |
 | --- | --- | --- |
 | Triggers | Manual, scheduled, and dependency-driven workflows using a lightweight local-first scheduler | Event-driven and agent-driven workflows |
-| Workflows | Daily ingestion, backfills, data validation, updates for indicators selected during strategy R&D, portfolio valuation, tax calculations, and manually initiated automated stock screening | Scheduled backtests, scheduled stock screening, independently initiated agent screening, and scheduled report generation |
+| Workflows | Daily ingestion, backfills, data validation, updates for indicators selected during strategy R&D, portfolio valuation, tax calculations, and manually initiated or scheduled deterministic stock screening (M6) | Scheduled backtests, independently initiated agent screening, and scheduled report generation |
 | Job controls | Idempotency, retries, checkpoints, execution history and logging, concurrency controls, missed-run recovery, market calendar awareness, monitoring dashboard | Automated resource management and failure notifications |
 
 ## Performance and scalability
@@ -123,3 +123,6 @@ Approved requirements and qualification depth are governed by EVALUATION.md (Q6.
 - Performance: basic runtime/resource measurements on Intel Macs; representative workload benchmarks and regression comparisons on Mac Studio. Earlier targets provisional; binding targets after representative Mac Studio benchmarks.
 - Testing and acceptance: risk-based test coverage for mandatory financial/data/security/recovery and research requirements; developer-directed coverage elsewhere. Basic milestone acceptance (functional requirements, applicable tests, manual review), existing documentation updates and mandatory domain qualification remain required; no formal extra release certification. No arbitrary minimum coverage percentage.
 - Stage 2 and strategy R&D specify test fixtures, measurable thresholds, physical enforcement, schedules and detailed implementation. No implementation or acquisition authorized by Phase 6.
+
+## Phase 7 roadmap amendments (2026-12-13)
+PLANS.md and PHASE7_DECISIONS.md govern milestone timing and approved additions; initial scope otherwise preserved. Daily dependency-driven qualified strategy signals M2, automated proposals (not autonomous submission) M5, quantitative screening/ranking/multi-factor scoring/parameter optimization and scheduled screening M6; predictive models conditional. M8 coordinated independent strategies with manual capital allocation, deterministic conflict resolution, aggregate exposure monitoring; combined multi-strategy backtests and comprehensive risk engine remain future. M9 detailed investment tax preparation support, cross-account wash-sale detection with incomplete coverage flags, brokerage tax-document reconciliation; estimated tax liability conditional, tax optimization future. Developer/code-first M1/M2, minimal progressive dashboard M3 onward; mandatory monitoring and review unchanged. Hardware acquisition parallel, migration planned after purchase. Structured milestone evidence and explicit human acceptance/progression required. See EVALUATION.md for unchanged mandatory qualification.

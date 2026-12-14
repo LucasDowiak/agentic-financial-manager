@@ -13,7 +13,7 @@ Approved: modular monolith; layered explicit financial domain boundaries; single
 | ARCH-004 | Single local codebase, separate background workers, independent scheduler/UI processes, configurable worker pool, headless execution | Remote workers, independently scalable services, distributed execution |
 | ARCH-005 | Programmatic Python interfaces, language-independent research exchange, consistent UI service interfaces, LLM-independent deterministic services | Agent access, dynamic plugin discovery, independent service extraction |
 
-Proposed logical domain inventory: financial data, quant research and experiment management (high priority); portfolio accounting, portfolio analytics, risk analytics (medium); screening and investment tax (low); early narrow trade execution after research/minimal accounting/Schwab read-only/local simulation/shadow; market intelligence, scenarios, comprehensive portfolio optimization and agent (future). Shared services need not be separate servers. Physical packages and IPC deferred.
+Proposed logical domain inventory: financial data, quant research and experiment management first; early narrow trade execution after research/minimal accounting/Schwab read-only/local simulation/shadow; Tier 1 execution expansion and quantitative screening; Tier 2 portfolio accounting/analytics, coordinated strategies and investment tax; market intelligence, scenarios, comprehensive portfolio optimization and agent (future). Shared services need not be separate servers. Physical packages and IPC deferred.
 
 ```mermaid
 flowchart TD
@@ -210,7 +210,7 @@ flowchart TD
 ```
 
 ## 9. Cross-phase constraints and open decisions
-- Single user; US equities/ETFs/cash initially; daily swing/position/long-term; individual taxable brokerage; no intraday. User-defined strategies initially; manually initiated automated screening first; independent agent screening later. No unapproved financial transactions.
+- Single user; US equities/ETFs/cash initially; daily swing/position/long-term; individual taxable brokerage; no intraday. User-defined strategies initially; manual and scheduled deterministic screening in M6; independent agent screening later. No unapproved financial transactions.
 - Local-first, provider-independent, Python/SQL and first-class R research; 20-year data target conditional on coverage/quality/cost/licensing; DuckDB/Parquet/SQLite selected, PostgreSQL when justified. Retain licensed history, protected records and research metadata/selective snapshots.
 - $50–100 initial monthly operating budget, $2–5k hardware, 3-year TCO, later cost case-by-case.
 - Initial agent regression tests distinct from future performance regression monitoring and multi-agent comparison; initial independent verification not independent agent critique.
@@ -269,3 +269,6 @@ EVALUATION.md is authoritative for approved Phase 6 qualification and security r
 - Q6.5–6: reference/lifecycle financial validation, lightweight domain precision conventions, structured strategy research, artifact lineage and progressive simulation/shadow/deployment qualification. Deployment approval is not transaction authorization. Portable qualified R artifacts are inputs only. Core remains independent of optional R runtime and orchestration.
 - Q6.7–10: basic application tests with targeted reporting validation; scenario-based recovery and targeted monitoring; application-consistent encrypted backup/restoration with dataset-specific schedules; Intel basic performance and Mac Studio workload benchmarks; risk-based test coverage and basic milestone acceptance with mandatory domain safeguards. Restore with execution disabled, invalidate prior approvals, reconcile and explicitly resume. No new services or technology dependencies implied.
 - Detailed LLM/agent/MCP/memory/retrieval/embedding design, agent threat modeling and agent-specific evaluation remain deferred until deterministic platform development and validation (DEC-028). Existing conceptual agent capability, safety and memory requirements are retained for later, not narrowed by initial deterministic security choices.
+
+## Phase 7 roadmap amendment (2026-12-13)
+See PLANS.md for M0–M10 dependency graph and progressive shared controls. No material change to modular monolith or deterministic authority. M5 automated proposal generation never authorizes live submission; M6 quantitative scheduled screening; M8 deterministic coordination/manual capital allocation and aggregate exposure, without comprehensive risk engine or combined strategy backtests. M8 minimum shared accounting/attribution interfaces to be checked in Stage 2. Dashboard minimal and progressive; M1–M2 developer/code-first. Acquisition independent; plan migration after purchase. Stage 2 physical design and detailed M0/M1 plans precede separate implementation approval; agent dependencies remain deferred.

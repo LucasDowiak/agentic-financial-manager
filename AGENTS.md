@@ -13,7 +13,8 @@ Before beginning implementation, review:
 - docs/TECHNOLOGY_EVALUATIONS.md
 - docs/PHASE5_COMPLETION.md
 - docs/DECISIONS.md
-- docs/PLANS.md (TODO)
+- docs/PLANS.md
+- docs/PHASE7_DECISIONS.md
 - docs/EVALUATION.md
 - docs/DOCUMENT_INDEX.md
 - docs/PROJECT_STATUS.md
@@ -29,7 +30,8 @@ Before beginning implementation, review:
 
 ## Development Workflow
 - Finish deterministic source-of-truth Markdown files before moving on to milestone implementation. Unfinished Markdown files have a parenthetical (TODO). Agent-specific planning intentionally deferred, not a blocker for deterministic implementation.
-- Implement one approved milestone at a time. Do not implement unapproved architectural changes.
+- Stage 2 hybrid planning first: overall physical architecture and detailed M0–M1, then progressive later milestone plans. No implementation before explicit Stage 3 authorization.
+- Implement only explicitly authorized milestones; independent work may overlap only within authorized scope. Obtain human acceptance and approval before progression. Delegate routine technical decisions within approved boundaries; escalate material architecture, new technology, scope and financial/security policy changes.
 - Write unit and integration tests. Run relevant tests before completing a milestone. Follow EVALUATION.md for mandatory financial/data/research/security/recovery qualification; basic general application testing and flexible coverage elsewhere. No arbitrary coverage target.
 - Use basic performance measurements on Intel Macs; workload-based benchmarks on Mac Studio. Prior numerical targets remain provisional until representative Mac Studio measurements establish binding targets.
 - Update PLANS.md with implementation progress. Record architectural changes in DECISIONS.md.
@@ -37,8 +39,8 @@ Before beginning implementation, review:
 ## Definition of Done
 - Basic acceptance: approved requirements and applicable acceptance criteria are satisfied; relevant tests pass; manually review the milestone.
 - Mandatory domain tests and qualification remain required where applicable, including deterministic financial correctness, data/provider suitability, security, authorization, and recovery. Unknown mandatory qualification is not pass; do not enable affected operations on failure. Separate deployment approval from exact transaction approval. No formal additional release certification process is initially required.
-- Documentation reflects the implementation.
+- Documentation reflects the implementation; include structured qualification evidence, usage/configuration, limitations/technical debt, effort/expenditure and applicable recovery instructions. Explicit human milestone acceptance required.
 - Agent evaluations meet defined thresholds only for later agent milestones after agent-specific planning; not a deterministic milestone prerequisite.
 
-## Phase 5–6 completion guardrails
-Planning remains Stage 1. Phases 5 and 6 complete for deterministic scope; resume Phase 7 deterministic roadmap, then Stage 2 detailed technical planning. Q5.7.1 future provider selection strategy approved, Q5.7.2 onward and Q5.8 deferred, agent-specific Phase 6 deferred. Do not implement LLM/MCP/agent/memory dependencies before deterministic platform developed and validated and later planning approved. Review TECHNOLOGY_SELECTION.md and TECHNOLOGY_EVALUATIONS.md; use approved choices, not candidate lists as dependency mandates. EVALUATION.md defines approved qualification requirements, not executed tests or detailed physical design. Defer indicator prioritization, specific inventory, caching, strategy-specific models, backtesting packages and experiment tracking framework selection until strategy R&D. Keep deterministic services independent of orchestration, agent and optional R runtime; qualified R artifacts are inputs, never financial authorization. Early narrow Schwab execution does not bypass exact individual/enumerated batch human authorization, revalidation or reconciliation. Do not implement until remaining deterministic planning phases and Stage 2 milestones are approved. No purchases, subscriptions or live trades authorized.
+## Phase 5–7 completion guardrails
+Stage 1 Phases 1–7 requirements resolved for deterministic scope; final checkpoint approval and Stage 2 authorization pending. Follow PLANS.md and HANDOFF.md. Mac Studio acquisition is independent of milestone progression; plan migration after acquisition. Minimal progressive UI; developer/code-first M1–M2. Q5.7.1 future provider selection strategy approved, Q5.7.2 onward and Q5.8 deferred, agent-specific Phase 6 deferred. Do not implement LLM/MCP/agent/memory dependencies before deterministic platform developed and validated and later planning approved. Review TECHNOLOGY_SELECTION.md and TECHNOLOGY_EVALUATIONS.md; use approved choices, not candidate lists as dependency mandates. EVALUATION.md defines approved qualification requirements, not executed tests or detailed physical design. Defer indicator prioritization, specific inventory, caching, strategy-specific models, backtesting packages and experiment tracking framework selection until strategy R&D. Keep deterministic services independent of orchestration, agent and optional R runtime; qualified R artifacts are inputs, never financial authorization. Early narrow Schwab execution does not bypass exact individual/enumerated batch human authorization, revalidation or reconciliation. Do not implement until Stage 2 planning is approved and Stage 3 milestone authorization is explicit. No purchases, subscriptions or live trades authorized.

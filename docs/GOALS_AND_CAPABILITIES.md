@@ -11,7 +11,7 @@ Financial Manager is a personal portfolio agent for a single user. Its purpose i
 - Independently keep financial data stores up to date.
 - Backtest user-defined strategies using daily historical data.
 - Surface key portfolio and strategy metrics in a dashboard to support buy and sell decisions.
-- Screen stocks automatically against predefined strategy rules when manually initiated in the initial screening module; independently initiated agent screening is a future capability.
+- Screen stocks using predefined quantitative rules, rankings and optimization, manually or on a deterministic schedule (M6); independently initiated agent screening remains future.
 - Organize holdings by strategy across brokerage accounts. Preserve the option to consolidate at a broker with stronger API access.
 - Support investment tax accounting. Extend coverage later to tax optimization and broader personal tax planning and preparation.
 - Introduce a narrow deterministic research-to-execution path early: after data, research, minimal accounting, Schwab read-only integration, local simulation and shadow execution, support limited strategy-integrated live orders only after explicit human authorization. Connect actual results to research feedback; the agent is not a prerequisite.
@@ -31,12 +31,12 @@ Strategy optimization should be configurable by strategy. A configurable risk-ma
 
 | Priority | Capabilities |
 | --- | --- |
-| High | Financial data infrastructure, quantitative research and backtesting |
-| Medium | Portfolio management and performance dashboard; minimal accounting and narrow execution fast-follow the research foundation |
-| Low | Stock screening, investment tax accounting |
+| First practical milestones | Qualified daily financial data, strategy research/actionable signals, minimal accounting, simulation/shadow, qualified narrow Schwab execution (M1–M4) |
+| Tier 1 after early execution | Execution expansion and quantitative stock screening/optimization (M5–M6) |
+| Tier 2 | Portfolio management, coordinated multi-strategy expansion, investment tax accounting (M7–M9) |
 | Future | Market intelligence, agent orchestration, scenario modeling |
 
-Screening and investment tax accounting are part of the initial scope and rank below the core data, research, and portfolio work.
+Phase 7 Q7.1.4 supersedes earlier relative priorities; see PLANS.md. Dependencies and mandatory qualification override priority ordering.
 
 ## Data and interaction
 

@@ -1,6 +1,6 @@
 # Financial Manager — Technology Selection
 
-**Checkpoint: 2026-12-11 | Stage 1, Phases 5–6 complete for deterministic scope | Phase 7 next.**
+**Checkpoint: 2026-12-13 | Stage 1, Phases 5–7 requirements resolved for deterministic scope | Stage 2 approval pending.**
 
 This is the authoritative Phase 5 decision record once committed to canonical main. Read with the domain specifications and DECISIONS.md. Approved architecture is not empirical qualification or procurement authorization. Initial means first release of the relevant module. Conditional candidates are not mandatory dependencies. The exact strategy, statistical methodology, indicator priorities, specific indicator inventory, caching and specialized library choices are driven by actual strategy R&D. No implementation milestone is authorized.
 
@@ -50,7 +50,7 @@ References: https://developer.schwab.com/user-guides ; https://developer.schwab.
 
 | ID | Approved selection | Boundaries |
 |---|---|---|
-| Q5.3.1 | Dedicated Mac Studio Max | Develop on existing Intel Macs for weeks/months first (2014 iMac Big Sur, 2017 MacBook Pro Ventura). Exact generation, RAM, SSD and purchase timing not approved. Native x86-64/ARM64 compatibility qualification; portable data and configurable hardware profiles. |
+| Q5.3.1 | Dedicated Mac Studio Max | Develop on existing Intel Macs first (2014 iMac Big Sur, 2017 MacBook Pro Ventura). Acquisition is parallel; choose migration point after purchase (Q7.8.1 final revision). Exact generation, RAM, SSD and purchase timing not approved. Native x86-64/ARM64 compatibility qualification; portable data and configurable hardware profiles. |
 | Q5.3.2 | DuckDB | Embedded analytical SQL, separate from transactional state. ClickHouse future candidate; Polars complementary. |
 | Q5.3.3 | SQLite initially, PostgreSQL when justified | Exact financial representation, short atomic writes and concurrent reads. Future migration driven by contention, remote access, security or recovery needs; no automatic migration milestone. |
 | Q5.3.4 | Hybrid Parquet + DuckDB | DuckDB and Parquet both support canonical analytical persistence. Define authority per dataset and avoid duplicate authoritative representations; raw source formats retained where licensed; Arrow interchange, CSV exports, YAML/JSON metadata. |
@@ -144,3 +144,6 @@ User approved A: consolidated deterministic technology stack and provisional dir
 Phase 6 deterministic requirements complete; Phase 7 roadmap next. See EVALUATION.md for all 28 approved decisions and the crosswalk of earlier proposed qualification families (including DV, BRK-VAL, DB-BENCH, TXDB, CONC, BACKUP, LANG, COMP, FEAT, BT-BENCH, STAT/OPT, EXP, METRIC, RTE, ORCH, OBS, RECOV, UI, API, CFG, SEC-CFG, VIS, RPT, LOG, MET and AUD). These historical labels are not approved detailed test cases; empirical qualification remains pending. Conditional candidates and licensing gates remain conditional; unknown is not pass. No technology selection, score, price, direct TCO or procurement authorization changed.
 
 Use approved initial lightweight security, uniform protection/no sensitive operational logging, mandatory financial safeguards and domain qualification, basic general application testing and basic acceptance. Basic Intel performance measurements precede workload-based benchmarks on Mac Studio; previous targets remain provisional. Exact physical implementation, credentials, test tooling, thresholds, recovery objectives and strategy-specific decisions remain deferred as specified in EVALUATION.md. No agent-specific technology or evaluation planning until DEC-028 resumption gate.
+
+## Phase 7 roadmap cross-reference (2026-12-13)
+No technology selection reopened, no price/rights verification or procurement. PLANS.md records milestone-driven expenditure, historical direct TCO scenarios and provisional deduplicated owner-active effort ranges for Stage 2 refinement. Mac Studio acquisition independent of M1; hardware-stage qualification unchanged. Streamlit adoption progressive/minimal, code-first M1–M2. Conditional candidates remain conditional; no strategy-specific or agent dependency mandates.

@@ -74,3 +74,6 @@ Economic TCO: historical option-level effort assumptions at $100/hr are subjecti
 ## Reconciliation notes
 
 No change to Q5.1–4 approvals. Q5.5/6 choices recorded in TECHNOLOGY_SELECTION.md and DECISIONS.md, historical score vectors recomputed in TECHNOLOGY_EVALUATIONS.md. Earlier Phase 5 in-progress references superseded. Prior conceptual agent requirements are retained but not implementation prerequisites. No empirical performance/security/data/broker test conducted at this checkpoint; no current price revalidation. Review all changes before committing. Qualification families proposed in prior discussion are not binding test specs; Phase 6 should consolidate and avoid duplicate requirements.
+
+## Later Phase 7 reconciliation (2026-12-13)
+Historical cost scenarios and scores unchanged; PLANS.md records milestone-driven spending, independent Mac Studio acquisition and planned post-acquisition migration, and provisional effort ranges to refine in Stage 2. Tier 1 execution expansion and quantitative screening; Tier 2 portfolio, coordinated strategies, investment tax. Earlier stage/priority statements reflect Phase 5 history; current status PROJECT_STATUS.md. No price revalidation or procurement.
